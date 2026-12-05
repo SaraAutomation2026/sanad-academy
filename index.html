@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية سند | تأسيس الأطفال في اللغة العربية أونلاين</title>
+<meta name="description" content="حصص أونلاين لتأسيس الأطفال في القراءة والكتابة باللغة العربية ومساندة منهج لغتي السعودي، مع حصة تقييم ومتابعة لولي الأمر.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#0f766e;
+  --gd:#134e4a;
+  --a:#f59e0b;
+  --bg:#fffdf8;
+  --tx:#1f2937;
+  --mu:#6b7280;
+  --cd:#ffffff;
+  --bd:#e5e7eb;
+  --soft:#f0fdfa;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10201f;
+    --tx:#f3f4f6;
+    --mu:#a7b3b2;
+    --cd:#17302e;
+    --bd:#25423f;
+    --g:#2dd4bf;
+    --gd:#99f6e4;
+    --soft:#152b29;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Cairo',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--tx);
+  line-height:1.8;
+}
+.w{max-width:980px;margin:auto;padding:0 18px}
+section{padding:44px 0}
+h2{font-size:1.6rem;margin:0 0 18px;color:var(--gd)}
+.hero{
+  background:linear-gradient(135deg,#0f766e,#134e4a);
+  color:#fff;
+  text-align:center;
+  padding:56px 0 64px;
+}
+.brand-box{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  background:rgba(255,255,255,0.98);
+  color:#134e4a;
+  padding:12px 24px;
+  border-radius:22px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.18);
+  margin-bottom:18px;
+}
+.brand-badge{
+  width:66px;
+  height:66px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#f59e0b,#0f766e);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.85rem;
+  font-weight:900;
+  flex-shrink:0;
+}
+.brand-name{
+  font-size:2.4rem;
+  font-weight:900;
+  line-height:1.15;
+  color:#0f766e;
+  letter-spacing:0;
+}
+.brand-sub{
+  font-size:.92rem;
+  font-weight:700;
+  color:#b45309;
+}
+.hero h1{font-size:1.85rem;margin:.2em 0 12px;font-weight:800}
+.hero p{max-width:660px;margin:0 auto 24px;opacity:.96}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--a);
+  color:#1f1300;
+  font-weight:800;
+  padding:12px 22px;
+  border-radius:999px;
+  text-decoration:none;
+  border:2px solid transparent;
+  transition:.2s ease;
+}
+.btn:hover{transform:translateY(-1px);opacity:.95}
+.btn.o{
+  background:transparent;
+  border:2px solid currentColor;
+  color:inherit;
+}
+.btn.sec{
+  background:var(--soft);
+  color:var(--gd);
+  border:1px solid var(--bd);
+}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{
+  background:var(--cd);
+  border:1px solid var(--bd);
+  border-radius:16px;
+  padding:20px;
+}
+.card h3{margin:.2em 0 8px;color:var(--gd)}
+.num{font-size:1.8rem;font-weight:800;color:var(--a)}
+.price{font-size:1.9rem;font-weight:800;color:var(--g);margin:6px 0}
+.best{border:2px solid var(--a);position:relative}
+.tag{
+  position:absolute;
+  top:-12px;
+  right:16px;
+  background:var(--a);
+  color:#1f1300;
+  font-size:.8rem;
+  font-weight:800;
+  padding:2px 12px;
+  border-radius:999px;
+}
+.mu{color:var(--mu);font-size:.95rem;margin:0 0 14px}
+.stars{color:#f59e0b;font-size:1rem;letter-spacing:1px;margin-bottom:8px;font-weight:800}
+.rev-author{font-weight:800;color:var(--gd);font-size:.98rem;margin-top:10px}
+.rev-role{font-size:.83rem;color:var(--mu)}
+details{
+  background:var(--cd);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+summary{cursor:pointer;font-weight:700}
+.cta{
+  text-align:center;
+  background:var(--cd);
+  border-radius:20px;
+  padding:32px 22px;
+  border:1px solid var(--bd);
+}
+.cta-head{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+.cta-badge{
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f59e0b,#0f766e);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.25rem;
+  font-weight:900;
+  flex-shrink:0;
+}
+.links-grid{
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  margin-top:20px;
+}
+.link-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:flex-start;
+  text-align:right;
+  padding:12px 16px;
+  border-radius:14px;
+  background:var(--soft);
+  border:1px solid var(--bd);
+  color:var(--tx);
+  text-decoration:none;
+  font-weight:700;
+  font-size:.95rem;
+  transition:.18s ease;
+}
+.link-item:hover{border-color:var(--g);color:var(--gd);transform:translateY(-1px)}
+.ico{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.ico svg{width:18px;height:18px;display:block}
+.ico-fb{background:#e7f0ff;color:#1877f2}
+.ico-ig{background:#fce7f3;color:#db2777}
+.ico-th{background:#e5e7eb;color:#111827}
+.ico-pi{background:#ffe4e6;color:#e11d48}
+.ico-x{background:#e5e7eb;color:#0f172a}
+.ico-wa{background:#dcfce7;color:#15803d}
+.ico-fm{background:#fef3c7;color:#b45309}
+.qr-box{
+  margin:24px auto 8px;
+  max-width:360px;
+  background:var(--soft);
+  border:1px solid var(--bd);
+  border-radius:18px;
+  padding:18px;
+}
+.qr-canvas-wrap{
+  width:196px;
+  height:196px;
+  margin:0 auto 10px;
+  background:#fff;
+  padding:8px;
+  border-radius:14px;
+  border:1px solid var(--bd);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.qr-title{font-weight:800;color:var(--gd);font-size:1rem;margin-bottom:4px}
+.qr-sub{font-size:.86rem;color:var(--mu)}
+footer{
+  text-align:center;
+  padding:30px 0;
+  color:var(--mu);
+  font-size:.92rem;
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+  <div class="brand-box">
+    <div class="brand-badge">س</div>
+    <div>
+      <div class="brand-name">أكاديمية سند</div>
+      <div class="brand-sub">تأسيس عربي • منهج لغتي السعودي</div>
+    </div>
+  </div>
+  <h1>نؤسس طفلك في اللغة العربية ومساندة منهج لغتي بثقة وسهولة</h1>
+  <p>حصص أونلاين مباشرة لتعليم الحروف والحركات والقراءة والكتابة ودعم مهارات منهج لغتي السعودي <span id="ages"></span>، مع متابعة واضحة لولي الأمر.</p>
+  <div class="hero-actions">
+    <a class="btn" id="eval-top" target="_blank" rel="noopener">
+      <span class="ico ico-fm" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </span>
+      <span>احجز حصة تقييم الآن</span>
+    </a>
+    <a class="btn o" id="wa-parents-top" target="_blank" rel="noopener">
+      <span class="ico ico-wa" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <span>جروب أولياء الأمور</span>
+    </a>
+  </div>
+</div></header>
+
+<section><div class="w"><h2>ماذا نقدم؟</h2><div class="grid">
+  <div class="card"><h3>تأسيس عربي</h3><p class="mu">الحروف وأصواتها، الحركات، المدود، ثم القراءة والكتابة خطوة بخطوة.</p></div>
+  <div class="card"><h3>مساندة منهج لغتي السعودي</h3><p class="mu">دعم الطفل في مهارات القراءة والكتابة والإملاء وفهم النصوص المقررة في منهج لغتي السعودي بما يناسب مرحلته ومستواه.</p></div>
+  <div class="card"><h3>متابعة لولي الأمر</h3><p class="mu">نطلعك على مستوى طفلك وما أنجزه وما يحتاج تدريباً بعد كل مرحلة.</p></div>
+</div></div></section>
+
+<section><div class="w"><h2>كيف نبدأ؟</h2><div class="grid">
+  <div class="card"><div class="num">1</div><h3>حصة تقييم</h3><p class="mu">نتعرف على مستوى الطفل ونحدد نقطة البداية المناسبة له.</p></div>
+  <div class="card"><div class="num">2</div><h3>اختيار الباقة</h3><p class="mu">نتفق على عدد الحصص ومواعيد تناسب وقت الأسرة.</p></div>
+  <div class="card"><div class="num">3</div><h3>حصص مباشرة</h3><p class="mu">حصص تفاعلية قصيرة ومنظمة تناسب تركيز الطفل.</p></div>
+</div></div></section>
+
+<section><div class="w"><h2>الباقات</h2>
+  <p class="mu">مدة الحصة <span id="min"></span> دقيقة. الأسعار بالـ<span id="cur"></span>.</p>
+  <div class="grid" id="pk"></div></div></section>
+
+<section id="reviews"><div class="w"><h2>آراء أولياء الأمور</h2>
+  <p class="mu">نموذج لآراء أولياء الأمور حول التأسيس ومتابعة منهج لغتي — يمكنكِ تعديل أو إضافة تقييمات أولياء الأمور الفعلية بسهولة من <code>CONFIG.REVIEWS</code> في الأسفل.</p>
+  <div class="grid" id="rev-list"></div></div></section>
+
+<section><div class="w"><h2>أسئلة شائعة</h2>
+  <details><summary>كم عمر الطفل المناسب؟</summary><p class="mu" id="ages2"></p></details>
+  <details><summary>هل أحتاج برنامجاً خاصاً؟</summary><p class="mu">يكفي جهاز بإنترنت مستقر، ونرسل لك رابط الحصة والمنصة قبل الموعد.</p></details>
+</div></section>
+
+<section id="connect"><div class="w"><div class="cta">
+  <div class="cta-head">
+    <div class="cta-badge">س</div>
+    <h2 style="margin:0">تواصل مع أكاديمية سند وتابع منصاتنا</h2>
+  </div>
+  <p class="mu">احجز حصة التقييم، انضم إلى مجتمع أولياء الأمور، وتابع محتوى التأسيس ومساندة منهج لغتي السعودي عبر قنواتنا الرسمية.</p>
+  <div class="hero-actions">
+    <a class="btn" id="eval-cta" target="_blank" rel="noopener">
+      <span class="ico ico-fm" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </span>
+      <span>استمارة حجز التقييم</span>
+    </a>
+    <a class="btn sec" id="wa-parents-cta" target="_blank" rel="noopener">
+      <span class="ico ico-wa" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <span>واتساب أولياء الأمور</span>
+    </a>
+  </div>
+  <div class="links-grid">
+    <a class="link-item" id="soc-fb" target="_blank" rel="noopener">
+      <span class="ico ico-fb" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2z"/></svg>
+      </span>
+      <span>صفحة فيسبوك</span>
+    </a>
+    <a class="link-item" id="soc-ig" target="_blank" rel="noopener">
+      <span class="ico ico-ig" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </span>
+      <span>صفحة إنستجرام</span>
+    </a>
+    <a class="link-item" id="soc-th" target="_blank" rel="noopener">
+      <span class="ico ico-th" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+      </span>
+      <span>حساب ثريدز (Threads)</span>
+    </a>
+    <a class="link-item" id="soc-pi" target="_blank" rel="noopener">
+      <span class="ico ico-pi" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.05-.82-.1-2.08.02-2.98.11-.81.72-4.62.72-4.62s-.18-.37-.18-.91c0-.85.5-1.49 1.11-1.49.52 0 .78.39.78.87 0 .53-.34 1.32-.51 2.05-.15.61.31 1.11.91 1.11 1.09 0 1.93-1.15 1.93-2.81 0-1.47-1.06-2.5-2.56-2.5-1.74 0-2.76 1.31-2.76 2.66 0 .53.2 1.09.46 1.4.05.06.06.11.04.17l-.17.7c-.03.11-.09.13-.2.08-.75-.35-1.22-1.45-1.22-2.33 0-1.9 1.38-3.64 3.98-3.64 2.09 0 3.71 1.49 3.71 3.48 0 2.08-1.31 3.75-3.13 3.75-.61 0-1.19-.32-1.39-.7l-.38 1.44c-.14.53-.51 1.19-.76 1.6.57.18 1.18.27 1.81.27A10 10 0 0 0 12 2z"/></svg>
+      </span>
+      <span>حساب بينتيريست (Pinterest)</span>
+    </a>
+    <a class="link-item" id="soc-x" target="_blank" rel="noopener">
+      <span class="ico ico-x" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </span>
+      <span>حساب إكس (X)</span>
+    </a>
+  </div>
+  <div class="qr-box">
+    <div class="qr-canvas-wrap" id="qr-container"></div>
+    <div class="qr-title">كود QR لجروب أولياء الأمور</div>
+    <div class="qr-sub">امسح الكود بكاميرا الهاتف أو اضغط للانضمام المباشر إلى جروب سند لأولياء الأمور</div>
+  </div>
+</div></div></section>
+
+<footer>أكاديمية سند لتأسيس الأطفال في اللغة العربية</footer>
+
+<script>
+/* ===== عدّل هنا فقط ===== */
+const CONFIG = {
+  LOGO_SRC: "",
+  QR_SRC: "",
+  EVAL_FORM: "https://forms.gle/bvGRFQmswSxgRjNz6",
+  PARENTS_WHATSAPP: "https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&p=a&iam=2",
+  FACEBOOK: "https://www.facebook.com/profile.php?id=61595325292341&locale=ar_AR",
+  INSTAGRAM: "https://www.instagram.com/sanad_kids_academy/?hl=ar",
+  THREADS: "https://www.threads.com/@sanad.kids.academy",
+  PINTEREST: "https://www.pinterest.com/SandAcademyEg/",
+  X_ACCOUNT: "https://x.com/SanadAcademy_",
+  AGES: "من 4 إلى 10 سنوات",
+  SESSION_MIN: 45,
+  CURRENCY: "ريال سعودي",
+  PACKAGES: [
+    {n:1, price:40},
+    {n:4, price:140},
+    {n:8, price:260, best:true},
+    {n:12, price:360}
+  ],
+  REVIEWS: [
+    {
+      stars: "★★★★★",
+      text: "أسلوب مبسط ومنظم جداً، ابني بدأ يميّز الحروف والحركات بثقة ويشجع على القراءة في منهج لغتي.",
+      author: "أم فيصل",
+      role: "ولي أمر • الرياض"
+    },
+    {
+      stars: "★★★★★",
+      text: "أكثر ما يطمئننا كأولياء أمور هو المتابعة الواضحة بعد كل حصة ومعرفة نقاط القوة وما يحتاج تدريباً إضافياً.",
+      author: "أم ريم",
+      role: "ولي أمر • جدة"
+    },
+    {
+      stars: "★★★★★",
+      text: "الحصة قصيرة ومناسبة لتركيز الطفل أونلاين، والنتائج ظهرت في سرعة القراءة والإملاء خلال فترة قصيرة.",
+      author: "أبو عمر",
+      role: "ولي أمر • صف أول ابتدائي"
+    }
+  ]
+};
+/* ======================== */
+
+document.getElementById("eval-top").href = CONFIG.EVAL_FORM;
+document.getElementById("eval-cta").href = CONFIG.EVAL_FORM;
+document.getElementById("wa-parents-top").href = CONFIG.PARENTS_WHATSAPP;
+document.getElementById("wa-parents-cta").href = CONFIG.PARENTS_WHATSAPP;
+
+document.getElementById("soc-fb").href = CONFIG.FACEBOOK;
+document.getElementById("soc-ig").href = CONFIG.INSTAGRAM;
+document.getElementById("soc-th").href = CONFIG.THREADS;
+document.getElementById("soc-pi").href = CONFIG.PINTEREST;
+document.getElementById("soc-x").href = CONFIG.X_ACCOUNT;
+
+document.getElementById("ages").textContent = CONFIG.AGES;
+document.getElementById("ages2").textContent = "نستقبل الأطفال " + CONFIG.AGES + "، وتحدد حصة التقييم المستوى المناسب لكل طفل.";
+document.getElementById("min").textContent = CONFIG.SESSION_MIN;
+document.getElementById("cur").textContent = CONFIG.CURRENCY;
+
+if (CONFIG.LOGO_SRC) {
+  document.querySelectorAll(".brand-badge, .cta-badge").forEach(el => {
+    const img = document.createElement("img");
+    img.src = CONFIG.LOGO_SRC;
+    img.alt = "شعار أكاديمية سند";
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "contain";
+    img.style.borderRadius = "12px";
+    img.style.background = "#fff";
+    el.innerHTML = "";
+    el.style.background = "#fff";
+    el.style.padding = "3px";
+    el.appendChild(img);
+  });
+}
+
+const qrContainer = document.getElementById("qr-container");
+if (CONFIG.QR_SRC) {
+  qrContainer.innerHTML = '<a href="' + CONFIG.PARENTS_WHATSAPP + '" target="_blank" rel="noopener"><img src="' + CONFIG.QR_SRC + '" alt="كود QR لجروب أولياء الأمور" style="width:176px;height:176px;object-fit:contain;border-radius:10px;display:block"></a>';
+} else {
+  const qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=" + encodeURIComponent(CONFIG.PARENTS_WHATSAPP);
+  qrContainer.innerHTML = '<a href="' + CONFIG.PARENTS_WHATSAPP + '" target="_blank" rel="noopener"><img src="' + qrApiUrl + '" alt="كود QR لجروب أولياء الأمور" style="width:176px;height:176px;object-fit:contain;border-radius:10px;display:block"></a>';
+}
+
+document.getElementById("pk").innerHTML = CONFIG.PACKAGES.map(p => {
+  const name = p.n === 1 ? "حصة واحدة" : p.n + " حصص";
+  const per = Math.round(p.price / p.n);
+  return '<div class="card' + (p.best ? ' best' : '') + '">' +
+    (p.best ? '<span class="tag">الأكثر طلباً</span>' : '') +
+    '<h3>' + name + '</h3>' +
+    '<div class="price">' + p.price + '</div>' +
+    '<p class="mu">' + (p.n > 1 ? 'بمعدل ' + per + ' للحصة' : 'للتجربة') + '</p>' +
+    '<a class="btn" href="' + CONFIG.EVAL_FORM + '" target="_blank" rel="noopener">احجز الآن</a>' +
+  '</div>';
+}).join("");
+
+document.getElementById("rev-list").innerHTML = CONFIG.REVIEWS.map(r =>
+  '<div class="card">' +
+    '<div class="stars">' + r.stars + '</div>' +
+    '<p class="mu">“' + r.text + '”</p>' +
+    '<div class="rev-author">' + r.author + '</div>' +
+    '<div class="rev-role">' + r.role + '</div>' +
+  '</div>'
+).join("");
+</script>
+</body>
+</html>
