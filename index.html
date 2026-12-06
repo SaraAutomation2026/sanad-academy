@@ -99,6 +99,7 @@ h2{font-size:1.6rem;margin:0 0 18px;color:var(--gd)}
   text-decoration:none;
   border:2px solid transparent;
   transition:.2s ease;
+  cursor:pointer;
 }
 .btn:hover{transform:translateY(-1px);opacity:.95}
 .btn.o{
@@ -145,6 +146,71 @@ details{
   margin-bottom:10px;
 }
 summary{cursor:pointer;font-weight:700}
+.legal-card{
+  background:var(--cd);
+  border:1px solid var(--bd);
+  border-radius:16px;
+  padding:24px;
+}
+.legal-list{
+  margin:12px 0 0;
+  padding-right:20px;
+}
+.legal-list li{
+  margin-bottom:10px;
+}
+.legal-panel{
+  margin-top:16px;
+  background:var(--soft);
+  border:1px solid var(--bd);
+  border-radius:14px;
+  padding:18px 20px;
+}
+.legal-panel h3{
+  margin:0 0 8px;
+  color:var(--gd);
+  font-size:1.1rem;
+}
+.contact-info-grid{
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  margin:18px 0;
+  text-align:right;
+}
+.contact-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  border-radius:14px;
+  background:var(--soft);
+  border:1px solid var(--bd);
+  color:var(--tx);
+  text-decoration:none;
+  transition:.18s ease;
+}
+a.contact-box:hover{
+  border-color:var(--g);
+  color:var(--gd);
+  transform:translateY(-1px);
+}
+.contact-meta{
+  display:flex;
+  flex-direction:column;
+  line-height:1.45;
+}
+.contact-label{
+  font-size:.82rem;
+  color:var(--mu);
+  font-weight:700;
+}
+.contact-val{
+  font-size:.95rem;
+  font-weight:800;
+  color:var(--tx);
+  word-break:break-word;
+}
 .cta{
   text-align:center;
   background:var(--cd);
@@ -213,6 +279,9 @@ summary{cursor:pointer;font-weight:700}
 .ico-x{background:#e5e7eb;color:#0f172a}
 .ico-wa{background:#dcfce7;color:#15803d}
 .ico-fm{background:#fef3c7;color:#b45309}
+.ico-em{background:#e0f2fe;color:#0369a1}
+.ico-tm{background:#ede9fe;color:#6d28d9}
+.ico-wb{background:#ccfbf1;color:#0f766e}
 .qr-box{
   margin:24px auto 8px;
   max-width:360px;
@@ -236,10 +305,47 @@ summary{cursor:pointer;font-weight:700}
 .qr-title{font-weight:800;color:var(--gd);font-size:1rem;margin-bottom:4px}
 .qr-sub{font-size:.86rem;color:var(--mu)}
 footer{
-  text-align:center;
-  padding:30px 0;
+  background:var(--cd);
+  border-top:1px solid var(--bd);
+  padding:32px 0;
   color:var(--mu);
   font-size:.92rem;
+}
+.footer-grid{
+  display:grid;
+  gap:20px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  text-align:right;
+  margin-bottom:18px;
+}
+.footer-title{
+  font-weight:800;
+  color:var(--gd);
+  margin-bottom:8px;
+  font-size:1rem;
+}
+.footer-links{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.footer-links li{
+  margin-bottom:6px;
+}
+.footer-links a{
+  color:var(--tx);
+  text-decoration:none;
+  font-weight:600;
+}
+.footer-links a:hover{
+  color:var(--g);
+  text-decoration:underline;
+}
+.footer-bottom{
+  text-align:center;
+  padding-top:14px;
+  border-top:1px solid var(--bd);
+  font-size:.88rem;
 }
 </style>
 </head>
@@ -270,6 +376,14 @@ footer{
   </div>
 </div></header>
 
+<section id="about"><div class="w">
+  <h2>من نحن — أكاديمية سند الرقمية</h2>
+  <div class="legal-card">
+    <p id="about-p1" style="margin-top:0"></p>
+    <p id="about-p2" style="margin-bottom:0"></p>
+  </div>
+</div></section>
+
 <section><div class="w"><h2>ماذا نقدم؟</h2><div class="grid">
   <div class="card"><h3>تأسيس عربي</h3><p class="mu">الحروف وأصواتها، الحركات، المدود، ثم القراءة والكتابة خطوة بخطوة.</p></div>
   <div class="card"><h3>مساندة منهج لغتي السعودي</h3><p class="mu">دعم الطفل في مهارات القراءة والكتابة والإملاء وفهم النصوص المقررة في منهج لغتي السعودي بما يناسب مرحلته ومستواه.</p></div>
@@ -295,12 +409,82 @@ footer{
   <details><summary>هل أحتاج برنامجاً خاصاً؟</summary><p class="mu">يكفي جهاز بإنترنت مستقر، ونرسل لك رابط الحصة والمنصة قبل الموعد.</p></details>
 </div></section>
 
+<section id="legal"><div class="w">
+  <h2>الشؤون القانونية</h2>
+  <div class="legal-card">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn sec" href="#terms-of-service" id="tab-terms">شروط الخدمة</a>
+      <a class="btn sec" href="#privacy-policy" id="tab-privacy">سياسة الخصوصية</a>
+      <a class="btn sec" href="#cookie-policy" id="tab-cookies">سياسة ملفات تعريف الارتباط</a>
+    </div>
+
+    <div class="legal-panel" id="terms-of-service">
+      <h3>شروط الخدمة</h3>
+      <p id="terms-intro" style="margin-top:0;font-weight:700"></p>
+      <ol class="legal-list" id="terms-list"></ol>
+    </div>
+
+    <div class="legal-panel" id="privacy-policy">
+      <h3>سياسة الخصوصية</h3>
+      <p id="privacy-text" style="margin:0"></p>
+    </div>
+
+    <div class="legal-panel" id="cookie-policy">
+      <h3>سياسة ملفات تعريف الارتباط</h3>
+      <p id="cookies-text" style="margin:0"></p>
+    </div>
+  </div>
+</div></section>
+
 <section id="connect"><div class="w"><div class="cta">
   <div class="cta-head">
     <div class="cta-badge">س</div>
-    <h2 style="margin:0">تواصل مع أكاديمية سند وتابع منصاتنا</h2>
+    <h2 style="margin:0">تواصل معنا</h2>
   </div>
-  <p class="mu">احجز حصة التقييم، انضم إلى مجتمع أولياء الأمور، وتابع محتوى التأسيس ومساندة منهج لغتي السعودي عبر قنواتنا الرسمية.</p>
+  <p class="mu">احجز حصة التقييم، انضم إلى مجتمع أولياء الأمور، وتابع محتوى التأسيس ومساندة منهج لغتي عبر قنواتنا الرسمية.</p>
+
+  <div class="contact-info-grid">
+    <a class="contact-box" id="contact-email-link">
+      <span class="ico ico-em" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </span>
+      <span class="contact-meta">
+        <span class="contact-label">البريد الإلكتروني</span>
+        <span class="contact-val" id="contact-email-val"></span>
+      </span>
+    </a>
+
+    <a class="contact-box" id="contact-wa-direct" target="_blank" rel="noopener">
+      <span class="ico ico-wa" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <span class="contact-meta">
+        <span class="contact-label">واتساب خدمة أولياء الأمور</span>
+        <span class="contact-val" id="contact-wa-val"></span>
+      </span>
+    </a>
+
+    <a class="contact-box" id="contact-web-link" target="_blank" rel="noopener">
+      <span class="ico ico-wb" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </span>
+      <span class="contact-meta">
+        <span class="contact-label">الموقع الإلكتروني</span>
+        <span class="contact-val" id="contact-web-val"></span>
+      </span>
+    </a>
+
+    <div class="contact-box">
+      <span class="ico ico-tm" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </span>
+      <span class="contact-meta">
+        <span class="contact-label">مواعيد التواصل</span>
+        <span class="contact-val" id="contact-hours-val"></span>
+      </span>
+    </div>
+  </div>
+
   <div class="hero-actions">
     <a class="btn" id="eval-cta" target="_blank" rel="noopener">
       <span class="ico ico-fm" aria-hidden="true">
@@ -312,7 +496,7 @@ footer{
       <span class="ico ico-wa" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       </span>
-      <span>واتساب أولياء الأمور</span>
+      <span>جروب واتساب أولياء الأمور</span>
     </a>
   </div>
   <div class="links-grid">
@@ -354,13 +538,41 @@ footer{
   </div>
 </div></div></section>
 
-<footer>أكاديمية سند لتأسيس الأطفال في اللغة العربية</footer>
+<footer><div class="w">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-title">أكاديمية سند الرقمية</div>
+      <p class="mu" style="margin:0">تأسيس الأطفال في اللغة العربية ومساندة منهج لغتي أونلاين بمتابعة فردية لولي الأمر.</p>
+    </div>
+    <div>
+      <div class="footer-title">الشؤون القانونية</div>
+      <ul class="footer-links">
+        <li><a href="#terms-of-service">شروط الخدمة</a></li>
+        <li><a href="#privacy-policy">سياسة الخصوصية</a></li>
+        <li><a href="#cookie-policy">سياسة ملفات تعريف الارتباط</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">روابط سريعة</div>
+      <ul class="footer-links">
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#connect">تواصل معنا</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">أكاديمية سند لتأسيس الأطفال في اللغة العربية</div>
+</div></footer>
 
 <script>
 /* ===== عدّل هنا فقط ===== */
 const CONFIG = {
   LOGO_SRC: "",
   QR_SRC: "",
+  EMAIL: "amny20625@gmail.com",
+  DIRECT_WHATSAPP_NUMBER: "01067797238",
+  DIRECT_WHATSAPP_URL: "https://wa.me/201067797238",
+  WEBSITE_URL: "https://saraautomation2026.github.io/sanad-academy/",
+  CONTACT_HOURS: "يومياً من الساعة 12:00 صباحاً حتى 10:00 مساءً",
   EVAL_FORM: "https://forms.gle/bvGRFQmswSxgRjNz6",
   PARENTS_WHATSAPP: "https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&p=a&iam=2",
   FACEBOOK: "https://www.facebook.com/profile.php?id=61595325292341&locale=ar_AR",
@@ -371,6 +583,21 @@ const CONFIG = {
   AGES: "من 4 إلى 10 سنوات",
   SESSION_MIN: 45,
   CURRENCY: "ريال سعودي",
+  ABOUT: {
+    p1: "أكاديمية سند الرقمية هي منصة تعليمية متخصصة في تأسيس الأطفال في مهارات القراءة والكتابة والنطق والتهيئة الدراسية ومساندة منهج لغتي بأسلوب تربوي مبسط وتفاعلي عن بُعد (أونلاين).",
+    p2: "نهدف إلى مساعدة أولياء الأمور في بناء أساس لغوي وتعليمي سليم لأطفالهم عبر خطط متابعة فردية، وتقييمات مبدئية لتحديد مستوى الطفل، وجلسات تعليمية مرنة تناسب احتياجات كل طفل."
+  },
+  TERMS: {
+    intro: "باستخدامك لموقع أكاديمية سند الرقمية أو حجز أي من برامجنا وجلساتنا التعليمية، فإنك توافق على الضوابط التالية:",
+    items: [
+      "طبيعة الخدمة: تقدم الأكاديمية جلسات تأسيس وتقييم تعليمي عن بُعد عبر الإنترنت وفق الباقات والجداول المعلنة.",
+      "الحجز وتأكيد المواعيد: يتم تأكيد الحجز بعد اختيار الباقة المناسبة وتنسيق الموعد المتفق عليه مع ولي الأمر.",
+      "تعديل أو إلغاء المواعيد: يحق لولي الأمر طلب تعديل موعد الجلسة قبل موعدها بـ 24 ساعة على الأقل دون أي رسوم إضافية.",
+      "سياسة الاسترجاع: في حال رغبة ولي الأمر في إلغاء الاشتراك قبل بدء الجلسات، يتم استرداد المبلغ المدفوع بالكامل بعد خصم أي رسوم تحويل بنكية أو إدارية فعلية (إن وجدت) خلال 7 إلى 14 يوم عمل. وفي حال بدء الباقة، تُحتسب قيمة الجلسات المنفذة فقط ويُرد المتبقي."
+    ]
+  },
+  PRIVACY: "نحترم خصوصية أولياء الأمور والأطفال في أكاديمية سند الرقمية؛ تُستخدم البيانات المقدمة عبر نماذج التقييم أو قنوات التواصل لتنسيق المواعيد وتقديم الجلسات التعليمية ومتابعة تقدم الطفل فقط، ولا يتم بيعها أو مشاركتها مع أطراف خارجية لأغراض إعلانية غير مصرح بها.",
+  COOKIES: "قد يستخدم الموقع أو المتصفح عناصر تخزين أساسية وملفات تعريف ارتباط تقنية لتحسين تجربة التصفح وعرض المحتوى والخطوط والروابط الخارجية بكفاءة، ويمكن لولي الأمر إدارة إعدادات الكوكيز من متصفحه في أي وقت.",
   PACKAGES: [
     {n:1, price:40},
     {n:4, price:140},
@@ -399,6 +626,35 @@ const CONFIG = {
   ]
 };
 /* ======================== */
+
+document.getElementById("about-p1").textContent = CONFIG.ABOUT.p1;
+document.getElementById("about-p2").textContent = CONFIG.ABOUT.p2;
+
+document.getElementById("terms-intro").textContent = CONFIG.TERMS.intro;
+document.getElementById("terms-list").innerHTML = CONFIG.TERMS.items
+  .map(item => "<li>" + item + "</li>")
+  .join("");
+
+document.getElementById("privacy-text").textContent = CONFIG.PRIVACY;
+document.getElementById("cookies-text").textContent = CONFIG.COOKIES;
+
+document.getElementById("contact-email-val").textContent = CONFIG.EMAIL;
+document.getElementById("contact-email-link").href = "mailto:" + CONFIG.EMAIL;
+
+document.getElementById("contact-wa-val").textContent = CONFIG.DIRECT_WHATSAPP_NUMBER;
+document.getElementById("contact-wa-direct").href = CONFIG.DIRECT_WHATSAPP_URL;
+
+const webEl = document.getElementById("contact-web-link");
+const webValEl = document.getElementById("contact-web-val");
+if (CONFIG.WEBSITE_URL) {
+  webEl.href = CONFIG.WEBSITE_URL;
+  webValEl.textContent = CONFIG.WEBSITE_URL;
+} else {
+  webEl.removeAttribute("href");
+  webValEl.textContent = "يُضاف رابط GitHub Pages بعد التحديث";
+}
+
+document.getElementById("contact-hours-val").textContent = CONFIG.CONTACT_HOURS;
 
 document.getElementById("eval-top").href = CONFIG.EVAL_FORM;
 document.getElementById("eval-cta").href = CONFIG.EVAL_FORM;
