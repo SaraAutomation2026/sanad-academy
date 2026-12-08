@@ -1,722 +1,235 @@
-<!doctype html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أكاديمية سند | تأسيس الأطفال في اللغة العربية أونلاين</title>
-<meta name="description" content="حصص أونلاين لتأسيس الأطفال في القراءة والكتابة باللغة العربية ومساندة منهج لغتي السعودي، مع حصة تقييم ومتابعة لولي الأمر.">
+<meta name="description" content="حصص أونلاين لتأسيس الأطفال في القراءة والكتابة والنطق ومساندة منهج لغتي، مع الباقة البرو بإشراف أخصائية تخاطب وصعوبات تعلم ومعلمة تأسيس بخبرة 8 سنوات.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --g:#0f766e;
-  --gd:#134e4a;
-  --a:#f59e0b;
-  --bg:#fffdf8;
-  --tx:#1f2937;
-  --mu:#6b7280;
-  --cd:#ffffff;
-  --bd:#e5e7eb;
-  --soft:#f0fdfa;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#10201f;
-    --tx:#f3f4f6;
-    --mu:#a7b3b2;
-    --cd:#17302e;
-    --bd:#25423f;
-    --g:#2dd4bf;
-    --gd:#99f6e4;
-    --soft:#152b29;
-  }
-}
+:root{--g:#0f766e;--gd:#134e4a;--a:#f59e0b;--bg:#fffdf8;--tx:#1f2937;--mu:#6b7280;--cd:#fff;--bd:#e5e7eb;--soft:#f0fdfa}
+@media (prefers-color-scheme:dark){:root{--bg:#10201f;--tx:#f3f4f6;--mu:#a7b3b2;--cd:#17302e;--bd:#2b4745;--soft:#1b3835;--gd:#7be0d4}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:'Cairo',Tahoma,sans-serif;
-  background:var(--bg);
-  color:var(--tx);
-  line-height:1.8;
-}
-.w{max-width:980px;margin:auto;padding:0 18px}
-section{padding:44px 0}
-h2{font-size:1.6rem;margin:0 0 18px;color:var(--gd)}
-.hero{
-  background:linear-gradient(135deg,#0f766e,#134e4a);
-  color:#fff;
-  text-align:center;
-  padding:56px 0 64px;
-}
-.brand-box{
-  display:inline-flex;
-  align-items:center;
-  gap:14px;
-  background:rgba(255,255,255,0.98);
-  color:#134e4a;
-  padding:12px 24px;
-  border-radius:22px;
-  box-shadow:0 10px 25px rgba(0,0,0,0.18);
-  margin-bottom:18px;
-}
-.brand-badge{
-  width:66px;
-  height:66px;
-  border-radius:16px;
-  background:linear-gradient(135deg,#f59e0b,#0f766e);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:1.85rem;
-  font-weight:900;
-  flex-shrink:0;
-}
-.brand-name{
-  font-size:2.4rem;
-  font-weight:900;
-  line-height:1.15;
-  color:#0f766e;
-  letter-spacing:0;
-}
-.brand-sub{
-  font-size:.92rem;
-  font-weight:700;
-  color:#b45309;
-}
-.hero h1{font-size:1.85rem;margin:.2em 0 12px;font-weight:800}
-.hero p{max-width:660px;margin:0 auto 24px;opacity:.96}
-.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  background:var(--a);
-  color:#1f1300;
-  font-weight:800;
-  padding:12px 22px;
-  border-radius:999px;
-  text-decoration:none;
-  border:2px solid transparent;
-  transition:.2s ease;
-  cursor:pointer;
-}
-.btn:hover{transform:translateY(-1px);opacity:.95}
-.btn.o{
-  background:transparent;
-  border:2px solid currentColor;
-  color:inherit;
-}
-.btn.sec{
-  background:var(--soft);
-  color:var(--gd);
-  border:1px solid var(--bd);
-}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.card{
-  background:var(--cd);
-  border:1px solid var(--bd);
-  border-radius:16px;
-  padding:20px;
-}
-.card h3{margin:.2em 0 8px;color:var(--gd)}
-.num{font-size:1.8rem;font-weight:800;color:var(--a)}
-.price{font-size:1.9rem;font-weight:800;color:var(--g);margin:6px 0}
-.best{border:2px solid var(--a);position:relative}
-.tag{
-  position:absolute;
-  top:-12px;
-  right:16px;
-  background:var(--a);
-  color:#1f1300;
-  font-size:.8rem;
-  font-weight:800;
-  padding:2px 12px;
-  border-radius:999px;
-}
-.mu{color:var(--mu);font-size:.95rem;margin:0 0 14px}
-.stars{color:#f59e0b;font-size:1rem;letter-spacing:1px;margin-bottom:8px;font-weight:800}
-.rev-author{font-weight:800;color:var(--gd);font-size:.98rem;margin-top:10px}
-.rev-role{font-size:.83rem;color:var(--mu)}
-details{
-  background:var(--cd);
-  border:1px solid var(--bd);
-  border-radius:12px;
-  padding:12px 16px;
-  margin-bottom:10px;
-}
-summary{cursor:pointer;font-weight:700}
-.legal-card{
-  background:var(--cd);
-  border:1px solid var(--bd);
-  border-radius:16px;
-  padding:24px;
-}
-.legal-list{
-  margin:12px 0 0;
-  padding-right:20px;
-}
-.legal-list li{
-  margin-bottom:10px;
-}
-.legal-panel{
-  margin-top:16px;
-  background:var(--soft);
-  border:1px solid var(--bd);
-  border-radius:14px;
-  padding:18px 20px;
-}
-.legal-panel h3{
-  margin:0 0 8px;
-  color:var(--gd);
-  font-size:1.1rem;
-}
-.contact-info-grid{
-  display:grid;
-  gap:12px;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  margin:18px 0;
-  text-align:right;
-}
-.contact-box{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px 16px;
-  border-radius:14px;
-  background:var(--soft);
-  border:1px solid var(--bd);
-  color:var(--tx);
-  text-decoration:none;
-  transition:.18s ease;
-}
-a.contact-box:hover{
-  border-color:var(--g);
-  color:var(--gd);
-  transform:translateY(-1px);
-}
-.contact-meta{
-  display:flex;
-  flex-direction:column;
-  line-height:1.45;
-}
-.contact-label{
-  font-size:.82rem;
-  color:var(--mu);
-  font-weight:700;
-}
-.contact-val{
-  font-size:.95rem;
-  font-weight:800;
-  color:var(--tx);
-  word-break:break-word;
-}
-.cta{
-  text-align:center;
-  background:var(--cd);
-  border-radius:20px;
-  padding:32px 22px;
-  border:1px solid var(--bd);
-}
-.cta-head{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  margin-bottom:8px;
-  flex-wrap:wrap;
-}
-.cta-badge{
-  width:46px;
-  height:46px;
-  border-radius:12px;
-  background:linear-gradient(135deg,#f59e0b,#0f766e);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:1.25rem;
-  font-weight:900;
-  flex-shrink:0;
-}
-.links-grid{
-  display:grid;
-  gap:12px;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  margin-top:20px;
-}
-.link-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  justify-content:flex-start;
-  text-align:right;
-  padding:12px 16px;
-  border-radius:14px;
-  background:var(--soft);
-  border:1px solid var(--bd);
-  color:var(--tx);
-  text-decoration:none;
-  font-weight:700;
-  font-size:.95rem;
-  transition:.18s ease;
-}
-.link-item:hover{border-color:var(--g);color:var(--gd);transform:translateY(-1px)}
-.ico{
-  width:34px;
-  height:34px;
-  border-radius:10px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-}
-.ico svg{width:18px;height:18px;display:block}
-.ico-fb{background:#e7f0ff;color:#1877f2}
-.ico-ig{background:#fce7f3;color:#db2777}
-.ico-th{background:#e5e7eb;color:#111827}
-.ico-pi{background:#ffe4e6;color:#e11d48}
-.ico-x{background:#e5e7eb;color:#0f172a}
-.ico-wa{background:#dcfce7;color:#15803d}
-.ico-fm{background:#fef3c7;color:#b45309}
-.ico-em{background:#e0f2fe;color:#0369a1}
-.ico-tm{background:#ede9fe;color:#6d28d9}
-.ico-wb{background:#ccfbf1;color:#0f766e}
-.qr-box{
-  margin:24px auto 8px;
-  max-width:360px;
-  background:var(--soft);
-  border:1px solid var(--bd);
-  border-radius:18px;
-  padding:18px;
-}
-.qr-canvas-wrap{
-  width:196px;
-  height:196px;
-  margin:0 auto 10px;
-  background:#fff;
-  padding:8px;
-  border-radius:14px;
-  border:1px solid var(--bd);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.qr-title{font-weight:800;color:var(--gd);font-size:1rem;margin-bottom:4px}
-.qr-sub{font-size:.86rem;color:var(--mu)}
-footer{
-  background:var(--cd);
-  border-top:1px solid var(--bd);
-  padding:32px 0;
-  color:var(--mu);
-  font-size:.92rem;
-}
-.footer-grid{
-  display:grid;
-  gap:20px;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  text-align:right;
-  margin-bottom:18px;
-}
-.footer-title{
-  font-weight:800;
-  color:var(--gd);
-  margin-bottom:8px;
-  font-size:1rem;
-}
-.footer-links{
-  list-style:none;
-  margin:0;
-  padding:0;
-}
-.footer-links li{
-  margin-bottom:6px;
-}
-.footer-links a{
-  color:var(--tx);
-  text-decoration:none;
-  font-weight:600;
-}
-.footer-links a:hover{
-  color:var(--g);
-  text-decoration:underline;
-}
-.footer-bottom{
-  text-align:center;
-  padding-top:14px;
-  border-top:1px solid var(--bd);
-  font-size:.88rem;
-}
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9}
+a{color:inherit}
+.w{max-width:1100px;margin:auto;padding:0 18px}
+section{padding:46px 0}
+h2{color:var(--gd);font-size:1.7rem;margin:0 0 18px;font-weight:800}
+h3{margin:0 0 8px;color:var(--gd);font-weight:800}
+p{margin:0 0 10px}
+.mu{color:var(--mu)}
+.hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;text-align:center;padding:60px 0}
+.hero h1{font-size:clamp(1.6rem,4.5vw,2.6rem);margin:0 0 12px;font-weight:900}
+.hero p{max-width:720px;margin:0 auto 22px;opacity:.95}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;font-size:1rem}
+.b1{background:var(--a);color:#1f2937}
+.b2{border-color:#fff;color:#fff}
+.b3{background:var(--g);color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:22px}
+.ico{font-size:1.8rem;display:block;margin-bottom:6px}
+.steps{max-width:640px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--bd)}
+.step:last-child{border:0}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--a);color:#1f2937;font-weight:900;display:grid;place-items:center;font-size:1.2rem}
+.pkgs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:stretch}
+.pkg{position:relative;display:flex;flex-direction:column;background:var(--cd);border:1px solid var(--bd);border-radius:22px;padding:24px 20px}
+.pkg .pr{font-size:2.2rem;font-weight:900;color:var(--g);line-height:1.2}
+.pkg .pr small{font-size:.9rem;font-weight:600;color:var(--mu)}
+.pkg ul{padding:0 18px 0 0;margin:12px 0;flex:1;font-size:.95rem}
+.pkg .btn{justify-content:center}
+.pro{grid-column:1/-1;border:3px solid var(--a);background:linear-gradient(180deg,var(--soft),var(--cd));box-shadow:0 10px 30px rgba(245,158,11,.25)}
+.pro .pr{font-size:3rem}
+.badge{position:absolute;top:-15px;right:20px;background:var(--a);color:#1f2937;font-weight:900;padding:4px 18px;border-radius:999px}
+.pro ul{columns:2 260px}
+details{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;color:var(--gd)}
+.legal details{background:var(--soft)}
+.legal h4{margin:12px 0 4px;color:var(--gd)}
+.contact a.l{display:block;padding:6px 0;text-decoration:none}
+.contact a.l:hover{color:var(--g)}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.soc a{padding:6px 16px;border:1px solid var(--bd);border-radius:999px;text-decoration:none;font-weight:700;background:var(--soft)}
+.qr{max-width:200px;width:100%;border-radius:12px;background:#fff;padding:8px;display:block;margin:10px auto}
+footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top:1px solid var(--bd)}
+@media(max-width:600px){.pro ul{columns:1}section{padding:32px 0}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="w">
-  <div class="brand-box">
-    <div class="brand-badge">س</div>
-    <div>
-      <div class="brand-name">أكاديمية سند</div>
-      <div class="brand-sub">تأسيس عربي • منهج لغتي السعودي</div>
-    </div>
-  </div>
-  <h1>نؤسس طفلك في اللغة العربية ومساندة منهج لغتي بثقة وسهولة</h1>
-  <p>حصص أونلاين مباشرة لتعليم الحروف والحركات والقراءة والكتابة ودعم مهارات منهج لغتي السعودي <span id="ages"></span>، مع متابعة واضحة لولي الأمر.</p>
-  <div class="hero-actions">
-    <a class="btn" id="eval-top" target="_blank" rel="noopener">
-      <span class="ico ico-fm" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      </span>
-      <span>احجز حصة تقييم الآن</span>
-    </a>
-    <a class="btn o" id="wa-parents-top" target="_blank" rel="noopener">
-      <span class="ico ico-wa" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      </span>
-      <span>جروب أولياء الأمور</span>
-    </a>
-  </div>
-</div></header>
+
+<header class="hero">
+<div class="w">
+<h1>أكاديمية سند الرقمية</h1>
+<p>حصص أونلاين مباشرة لتعليم الحروف والحركات والقراءة والكتابة ودعم مهارات منهج لغتي، مع متابعة واضحة لولي الأمر.</p>
+<div class="btns">
+<a class="btn b1" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">📝 احجز حصة تقييم الآن</a>
+<a class="btn b2" href="https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener">💬 جروب أولياء الأمور</a>
+</div>
+</div>
+</header>
 
 <section id="about"><div class="w">
-  <h2>من نحن — أكاديمية سند الرقمية</h2>
-  <div class="legal-card">
-    <p id="about-p1" style="margin-top:0"></p>
-    <p id="about-p2" style="margin-bottom:0"></p>
-  </div>
+<h2>من نحن — أكاديمية سند الرقمية</h2>
+<div class="card">
+<p>أكاديمية سند الرقمية منصة تعليمية متخصصة في تأسيس الأطفال في القراءة والكتابة والنطق والتهيئة الدراسية ومساندة منهج لغتي أونلاين.</p>
+<p>نبدأ بتقييم مبدئي لمستوى الطفل، ثم نضع خطة متابعة تناسب احتياجاته، ونقدّم جلسات مرنة تراعي وقت الأسرة وقدرة الطفل على التركيز.</p>
+</div>
 </div></section>
 
-<section><div class="w"><h2>ماذا نقدم؟</h2><div class="grid">
-  <div class="card"><h3>تأسيس عربي</h3><p class="mu">الحروف وأصواتها، الحركات، المدود، ثم القراءة والكتابة خطوة بخطوة.</p></div>
-  <div class="card"><h3>مساندة منهج لغتي السعودي</h3><p class="mu">دعم الطفل في مهارات القراءة والكتابة والإملاء وفهم النصوص المقررة في منهج لغتي السعودي بما يناسب مرحلته ومستواه.</p></div>
-  <div class="card"><h3>متابعة لولي الأمر</h3><p class="mu">نطلعك على مستوى طفلك وما أنجزه وما يحتاج تدريباً بعد كل مرحلة.</p></div>
-</div></div></section>
+<section id="services"><div class="w">
+<h2>ماذا نقدم؟</h2>
+<div class="grid">
+<div class="card"><span class="ico">🔤</span><h3>تأسيس عربي</h3><p class="mu">الحروف وأصواتها، الحركات، المدود، ثم القراءة والكتابة خطوة بخطوة.</p></div>
+<div class="card"><span class="ico">📚</span><h3>مساندة منهج لغتي</h3><p class="mu">دعم الطفل في القراءة والكتابة والإملاء وفهم النصوص المقررة بما يناسب مرحلته ومستواه.</p></div>
+<div class="card"><span class="ico">📈</span><h3>متابعة وتنمية مهارات</h3><p class="mu">نطلعك على مستوى طفلك وما أنجزه وما يحتاج تدريباً، مع مراعاة الفروق الفردية والانتباه والتركيز.</p></div>
+</div>
 
-<section><div class="w"><h2>كيف نبدأ؟</h2><div class="grid">
-  <div class="card"><div class="num">1</div><h3>حصة تقييم</h3><p class="mu">نتعرف على مستوى الطفل ونحدد نقطة البداية المناسبة له.</p></div>
-  <div class="card"><div class="num">2</div><h3>اختيار الباقة</h3><p class="mu">نتفق على عدد الحصص ومواعيد تناسب وقت الأسرة.</p></div>
-  <div class="card"><div class="num">3</div><h3>حصص مباشرة</h3><p class="mu">حصص تفاعلية قصيرة ومنظمة تناسب تركيز الطفل.</p></div>
-</div></div></section>
-
-<section><div class="w"><h2>الباقات</h2>
-  <p class="mu">مدة الحصة <span id="min"></span> دقيقة. الأسعار بالـ<span id="cur"></span>.</p>
-  <div class="grid" id="pk"></div></div></section>
-
-<section id="reviews"><div class="w"><h2>آراء أولياء الأمور</h2>
-  <p class="mu">نموذج لآراء أولياء الأمور حول التأسيس ومتابعة منهج لغتي — يمكنكِ تعديل أو إضافة تقييمات أولياء الأمور الفعلية بسهولة من <code>CONFIG.REVIEWS</code> في الأسفل.</p>
-  <div class="grid" id="rev-list"></div></div></section>
-
-<section><div class="w"><h2>أسئلة شائعة</h2>
-  <details><summary>كم عمر الطفل المناسب؟</summary><p class="mu" id="ages2"></p></details>
-  <details><summary>هل أحتاج برنامجاً خاصاً؟</summary><p class="mu">يكفي جهاز بإنترنت مستقر، ونرسل لك رابط الحصة والمنصة قبل الموعد.</p></details>
+<div class="card" style="margin-top:18px;border:2px solid var(--a)">
+<h3>⭐ هل يواجه طفلك أحد هذه التحديات؟</h3>
+<ul class="mu" style="margin:0 0 12px;padding:0 20px 0 0">
+<li>تأخر في النطق أو صعوبة في نطق بعض الحروف.</li>
+<li>تشتت الانتباه وضعف التركيز أثناء الحصة أو المذاكرة.</li>
+<li>صعوبة في القراءة والكتابة أو في متابعة منهج لغتي.</li>
+</ul>
+<p>الباقة البرو المميزة بإشراف <strong>أخصائية تخاطب وصعوبات تعلم ومعلمة تأسيس بخبرة 8 سنوات</strong>، خريجة كلية التربية (طفولة مبكرة) – جامعة القاهرة، ومتخصصة في:</p>
+<p class="mu">التخاطب وتنمية اللغة والتواصل • صعوبات التعلم • فرط الحركة وتشتت الانتباه • تنمية الانتباه والتركيز • تعديل السلوك • مراعاة الفروق الفردية واحتياجات كل طفل.</p>
+<a class="btn b1" href="#packages">شاهد الباقة البرو ↓</a>
+</div>
 </div></section>
 
-<section id="legal"><div class="w">
-  <h2>الشؤون القانونية</h2>
-  <div class="legal-card">
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn sec" href="#terms-of-service" id="tab-terms">شروط الخدمة</a>
-      <a class="btn sec" href="#privacy-policy" id="tab-privacy">سياسة الخصوصية</a>
-      <a class="btn sec" href="#cookie-policy" id="tab-cookies">سياسة ملفات تعريف الارتباط</a>
-    </div>
-
-    <div class="legal-panel" id="terms-of-service">
-      <h3>شروط الخدمة</h3>
-      <p id="terms-intro" style="margin-top:0;font-weight:700"></p>
-      <ol class="legal-list" id="terms-list"></ol>
-    </div>
-
-    <div class="legal-panel" id="privacy-policy">
-      <h3>سياسة الخصوصية</h3>
-      <p id="privacy-text" style="margin:0"></p>
-    </div>
-
-    <div class="legal-panel" id="cookie-policy">
-      <h3>سياسة ملفات تعريف الارتباط</h3>
-      <p id="cookies-text" style="margin:0"></p>
-    </div>
-  </div>
+<section id="how"><div class="w">
+<h2>كيف نبدأ؟</h2>
+<div class="card steps">
+<div class="step"><div class="num">1</div><div><h3>حصة تقييم</h3><p class="mu" style="margin:0">نتعرف على مستوى الطفل ونحدد نقطة البداية المناسبة له.</p></div></div>
+<div class="step"><div class="num">2</div><div><h3>اختيار الباقة</h3><p class="mu" style="margin:0">نتفق على عدد الحصص ومواعيد تناسب وقت الأسرة.</p></div></div>
+<div class="step"><div class="num">3</div><div><h3>حصص مباشرة</h3><p class="mu" style="margin:0">حصص تفاعلية قصيرة ومنظمة تناسب تركيز الطفل.</p></div></div>
+</div>
 </div></section>
 
-<section id="connect"><div class="w"><div class="cta">
-  <div class="cta-head">
-    <div class="cta-badge">س</div>
-    <h2 style="margin:0">تواصل معنا</h2>
-  </div>
-  <p class="mu">احجز حصة التقييم، انضم إلى مجتمع أولياء الأمور، وتابع محتوى التأسيس ومساندة منهج لغتي عبر قنواتنا الرسمية.</p>
+<section id="packages"><div class="w">
+<h2>الباقات</h2>
+<p class="mu">مدة الحصة 45 دقيقة. الأسعار بالريال السعودي.</p>
+<div class="pkgs">
 
-  <div class="contact-info-grid">
-    <a class="contact-box" id="contact-email-link">
-      <span class="ico ico-em" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-      </span>
-      <span class="contact-meta">
-        <span class="contact-label">البريد الإلكتروني</span>
-        <span class="contact-val" id="contact-email-val"></span>
-      </span>
-    </a>
+<div class="pkg pro">
+<span class="badge">🔥 الأكثر طلباً</span>
+<h3>الباقة البرو المميزة</h3>
+<div class="pr">490 <small>ريال سعودي — 12 حصة برو</small></div>
+<ul>
+<li>إشراف أخصائية تخاطب وصعوبات تعلم ومعلمة تأسيس بخبرة 8 سنوات.</li>
+<li>تأسيس القراءة والكتابة ومساندة منهج لغتي.</li>
+<li>تخاطب وتنمية اللغة والتواصل.</li>
+<li>التعامل مع صعوبات التعلم.</li>
+<li>تنمية الانتباه والتركيز وتشتت الانتباه.</li>
+<li>تنمية المهارات الإدراكية واللغوية.</li>
+<li>مراعاة الفروق الفردية واحتياجات كل طفل.</li>
+<li><strong>جلسة إرشادية شهرية ثلاثية</strong> تجمع الأخصائية وولي الأمر ومعلم الطفل لتوضيح نقاط القوة والضعف وخطة التحسين.</li>
+</ul>
+<a class="btn b1" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الباقة البرو</a>
+</div>
 
-    <a class="contact-box" id="contact-wa-direct" target="_blank" rel="noopener">
-      <span class="ico ico-wa" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      </span>
-      <span class="contact-meta">
-        <span class="contact-label">واتساب خدمة أولياء الأمور</span>
-        <span class="contact-val" id="contact-wa-val"></span>
-      </span>
-    </a>
+<div class="pkg">
+<h3>الباقة الاقتصادية</h3>
+<div class="pr">380 <small>ريال — 12 حصة</small></div>
+<ul><li>12 حصة عادية، مدة الحصة 45 دقيقة.</li><li>تأسيس ومساندة منهج لغتي.</li></ul>
+<a class="btn b3" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الآن</a>
+</div>
 
-    <a class="contact-box" id="contact-web-link" target="_blank" rel="noopener">
-      <span class="ico ico-wb" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      </span>
-      <span class="contact-meta">
-        <span class="contact-label">الموقع الإلكتروني</span>
-        <span class="contact-val" id="contact-web-val"></span>
-      </span>
-    </a>
+<div class="pkg">
+<h3>باقة 8 حصص</h3>
+<div class="pr">260 <small>ريال</small></div>
+<ul><li>8 حصص، مدة الحصة 45 دقيقة.</li></ul>
+<a class="btn b3" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الآن</a>
+</div>
 
-    <div class="contact-box">
-      <span class="ico ico-tm" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      </span>
-      <span class="contact-meta">
-        <span class="contact-label">مواعيد التواصل</span>
-        <span class="contact-val" id="contact-hours-val"></span>
-      </span>
-    </div>
-  </div>
+<div class="pkg">
+<h3>باقة 4 حصص</h3>
+<div class="pr">140 <small>ريال</small></div>
+<ul><li>4 حصص، مدة الحصة 45 دقيقة.</li></ul>
+<a class="btn b3" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الآن</a>
+</div>
 
-  <div class="hero-actions">
-    <a class="btn" id="eval-cta" target="_blank" rel="noopener">
-      <span class="ico ico-fm" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      </span>
-      <span>استمارة حجز التقييم</span>
-    </a>
-    <a class="btn sec" id="wa-parents-cta" target="_blank" rel="noopener">
-      <span class="ico ico-wa" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      </span>
-      <span>جروب واتساب أولياء الأمور</span>
-    </a>
-  </div>
-  <div class="links-grid">
-    <a class="link-item" id="soc-fb" target="_blank" rel="noopener">
-      <span class="ico ico-fb" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2z"/></svg>
-      </span>
-      <span>صفحة فيسبوك</span>
-    </a>
-    <a class="link-item" id="soc-ig" target="_blank" rel="noopener">
-      <span class="ico ico-ig" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-      </span>
-      <span>صفحة إنستجرام</span>
-    </a>
-    <a class="link-item" id="soc-th" target="_blank" rel="noopener">
-      <span class="ico ico-th" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
-      </span>
-      <span>حساب ثريدز (Threads)</span>
-    </a>
-    <a class="link-item" id="soc-pi" target="_blank" rel="noopener">
-      <span class="ico ico-pi" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.05-.82-.1-2.08.02-2.98.11-.81.72-4.62.72-4.62s-.18-.37-.18-.91c0-.85.5-1.49 1.11-1.49.52 0 .78.39.78.87 0 .53-.34 1.32-.51 2.05-.15.61.31 1.11.91 1.11 1.09 0 1.93-1.15 1.93-2.81 0-1.47-1.06-2.5-2.56-2.5-1.74 0-2.76 1.31-2.76 2.66 0 .53.2 1.09.46 1.4.05.06.06.11.04.17l-.17.7c-.03.11-.09.13-.2.08-.75-.35-1.22-1.45-1.22-2.33 0-1.9 1.38-3.64 3.98-3.64 2.09 0 3.71 1.49 3.71 3.48 0 2.08-1.31 3.75-3.13 3.75-.61 0-1.19-.32-1.39-.7l-.38 1.44c-.14.53-.51 1.19-.76 1.6.57.18 1.18.27 1.81.27A10 10 0 0 0 12 2z"/></svg>
-      </span>
-      <span>حساب بينتيريست (Pinterest)</span>
-    </a>
-    <a class="link-item" id="soc-x" target="_blank" rel="noopener">
-      <span class="ico ico-x" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </span>
-      <span>حساب إكس (X)</span>
-    </a>
-  </div>
-  <div class="qr-box">
-    <div class="qr-canvas-wrap" id="qr-container"></div>
-    <div class="qr-title">كود QR لجروب أولياء الأمور</div>
-    <div class="qr-sub">امسح الكود بكاميرا الهاتف أو اضغط للانضمام المباشر إلى جروب سند لأولياء الأمور</div>
-  </div>
-</div></div></section>
+<div class="pkg">
+<h3>حصة واحدة (للتجربة)</h3>
+<div class="pr">40 <small>ريال</small></div>
+<ul><li>حصة واحدة، مدة الحصة 45 دقيقة.</li></ul>
+<a class="btn b3" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الآن</a>
+</div>
 
-<footer><div class="w">
-  <div class="footer-grid">
-    <div>
-      <div class="footer-title">أكاديمية سند الرقمية</div>
-      <p class="mu" style="margin:0">تأسيس الأطفال في اللغة العربية ومساندة منهج لغتي أونلاين بمتابعة فردية لولي الأمر.</p>
-    </div>
-    <div>
-      <div class="footer-title">الشؤون القانونية</div>
-      <ul class="footer-links">
-        <li><a href="#terms-of-service">شروط الخدمة</a></li>
-        <li><a href="#privacy-policy">سياسة الخصوصية</a></li>
-        <li><a href="#cookie-policy">سياسة ملفات تعريف الارتباط</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-title">روابط سريعة</div>
-      <ul class="footer-links">
-        <li><a href="#about">من نحن</a></li>
-        <li><a href="#connect">تواصل معنا</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">أكاديمية سند لتأسيس الأطفال في اللغة العربية</div>
-</div></footer>
+</div>
+</div></section>
 
-<script>
-/* ===== عدّل هنا فقط ===== */
-const CONFIG = {
-  LOGO_SRC: "",
-  QR_SRC: "",
-  EMAIL: "amny20625@gmail.com",
-  DIRECT_WHATSAPP_NUMBER: "01067797238",
-  DIRECT_WHATSAPP_URL: "https://wa.me/201067797238",
-  WEBSITE_URL: "https://saraautomation2026.github.io/sanad-academy/",
-  CONTACT_HOURS: "يومياً من الساعة 12:00 صباحاً حتى 10:00 مساءً",
-  EVAL_FORM: "https://forms.gle/bvGRFQmswSxgRjNz6",
-  PARENTS_WHATSAPP: "https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&p=a&iam=2",
-  FACEBOOK: "https://www.facebook.com/profile.php?id=61595325292341&locale=ar_AR",
-  INSTAGRAM: "https://www.instagram.com/sanad_kids_academy/?hl=ar",
-  THREADS: "https://www.threads.com/@sanad.kids.academy",
-  PINTEREST: "https://www.pinterest.com/SandAcademyEg/",
-  X_ACCOUNT: "https://x.com/SanadAcademy_",
-  AGES: "من 4 إلى 10 سنوات",
-  SESSION_MIN: 45,
-  CURRENCY: "ريال سعودي",
-  ABOUT: {
-    p1: "أكاديمية سند الرقمية هي منصة تعليمية متخصصة في تأسيس الأطفال في مهارات القراءة والكتابة والنطق والتهيئة الدراسية ومساندة منهج لغتي بأسلوب تربوي مبسط وتفاعلي عن بُعد (أونلاين).",
-    p2: "نهدف إلى مساعدة أولياء الأمور في بناء أساس لغوي وتعليمي سليم لأطفالهم عبر خطط متابعة فردية، وتقييمات مبدئية لتحديد مستوى الطفل، وجلسات تعليمية مرنة تناسب احتياجات كل طفل."
-  },
-  TERMS: {
-    intro: "باستخدامك لموقع أكاديمية سند الرقمية أو حجز أي من برامجنا وجلساتنا التعليمية، فإنك توافق على الضوابط التالية:",
-    items: [
-      "طبيعة الخدمة: تقدم الأكاديمية جلسات تأسيس وتقييم تعليمي عن بُعد عبر الإنترنت وفق الباقات والجداول المعلنة.",
-      "الحجز وتأكيد المواعيد: يتم تأكيد الحجز بعد اختيار الباقة المناسبة وتنسيق الموعد المتفق عليه مع ولي الأمر.",
-      "تعديل أو إلغاء المواعيد: يحق لولي الأمر طلب تعديل موعد الجلسة قبل موعدها بـ 24 ساعة على الأقل دون أي رسوم إضافية.",
-      "سياسة الاسترجاع: في حال رغبة ولي الأمر في إلغاء الاشتراك قبل بدء الجلسات، يتم استرداد المبلغ المدفوع بالكامل بعد خصم أي رسوم تحويل بنكية أو إدارية فعلية (إن وجدت) خلال 7 إلى 14 يوم عمل. وفي حال بدء الباقة، تُحتسب قيمة الجلسات المنفذة فقط ويُرد المتبقي."
-    ]
-  },
-  PRIVACY: "نحترم خصوصية أولياء الأمور والأطفال في أكاديمية سند الرقمية؛ تُستخدم البيانات المقدمة عبر نماذج التقييم أو قنوات التواصل لتنسيق المواعيد وتقديم الجلسات التعليمية ومتابعة تقدم الطفل فقط، ولا يتم بيعها أو مشاركتها مع أطراف خارجية لأغراض إعلانية غير مصرح بها.",
-  COOKIES: "قد يستخدم الموقع أو المتصفح عناصر تخزين أساسية وملفات تعريف ارتباط تقنية لتحسين تجربة التصفح وعرض المحتوى والخطوط والروابط الخارجية بكفاءة، ويمكن لولي الأمر إدارة إعدادات الكوكيز من متصفحه في أي وقت.",
-  PACKAGES: [
-    {n:1, price:40},
-    {n:4, price:140},
-    {n:8, price:260, best:true},
-    {n:12, price:360}
-  ],
-  REVIEWS: [
-    {
-      stars: "★★★★★",
-      text: "أسلوب مبسط ومنظم جداً، ابني بدأ يميّز الحروف والحركات بثقة ويشجع على القراءة في منهج لغتي.",
-      author: "أم فيصل",
-      role: "ولي أمر • الرياض"
-    },
-    {
-      stars: "★★★★★",
-      text: "أكثر ما يطمئننا كأولياء أمور هو المتابعة الواضحة بعد كل حصة ومعرفة نقاط القوة وما يحتاج تدريباً إضافياً.",
-      author: "أم ريم",
-      role: "ولي أمر • جدة"
-    },
-    {
-      stars: "★★★★★",
-      text: "الحصة قصيرة ومناسبة لتركيز الطفل أونلاين، والنتائج ظهرت في سرعة القراءة والإملاء خلال فترة قصيرة.",
-      author: "أبو عمر",
-      role: "ولي أمر • صف أول ابتدائي"
-    }
-  ]
-};
-/* ======================== */
+<section id="faq"><div class="w">
+<h2>الأسئلة الشائعة</h2>
+<details><summary>كم مدة الحصة؟</summary><p class="mu">مدة الحصة 45 دقيقة، مباشرة أونلاين.</p></details>
+<details><summary>كيف أبدأ مع طفلي؟</summary><p class="mu">تبدأ بحجز حصة تقييم عبر الاستمارة، ثم نتفق على الباقة والمواعيد المناسبة.</p></details>
+<details><summary>ما الفرق بين الباقة البرو والباقة الاقتصادية؟</summary><p class="mu">الباقة البرو (490 ريال) بإشراف أخصائية تخاطب وصعوبات تعلم ومعلمة تأسيس بخبرة 8 سنوات، وتركز على التخاطب وصعوبات التعلم وتنمية الانتباه والتركيز ومراعاة الفروق الفردية، وتشمل جلسة إرشادية شهرية ثلاثية مع ولي الأمر ومعلم الطفل.</p></details>
+<details><summary>هل يمكن تجربة حصة قبل الاشتراك؟</summary><p class="mu">نعم، تتوفر حصة واحدة للتجربة بسعر 40 ريالاً سعودياً.</p></details>
+<details><summary>ما العملات المعتمدة في الأسعار؟</summary><p class="mu">جميع الأسعار بالريال السعودي.</p></details>
+</div></section>
 
-document.getElementById("about-p1").textContent = CONFIG.ABOUT.p1;
-document.getElementById("about-p2").textContent = CONFIG.ABOUT.p2;
+<section id="reviews"><div class="w">
+<h2>آراء أولياء الأمور</h2>
+<div class="card">
+<p>رأيك يهمنا ويساعد أسراً أخرى على الاختيار. انضم إلى جروب أولياء الأمور لمتابعة أخبار الأكاديمية ومشاركة تجربتك.</p>
+<a class="btn b3" href="https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener">💬 انضم لجروب أولياء الأمور</a>
+</div>
+</div></section>
 
-document.getElementById("terms-intro").textContent = CONFIG.TERMS.intro;
-document.getElementById("terms-list").innerHTML = CONFIG.TERMS.items
-  .map(item => "<li>" + item + "</li>")
-  .join("");
+<section id="legal" class="legal"><div class="w">
+<h2>الشؤون القانونية</h2>
+<details open><summary>شروط الخدمة</summary>
+<h4>1. القبول</h4><p class="mu">باستخدامك موقع أكاديمية سند الرقمية أو حجزك أي حصة فإنك توافق على هذه الشروط.</p>
+<h4>2. الخدمة</h4><p class="mu">تقدم الأكاديمية حصص تعليمية أونلاين مباشرة للأطفال، مدة الحصة 45 دقيقة، وفق الباقة التي يختارها ولي الأمر.</p>
+<h4>3. الحجز والأسعار</h4><p class="mu">يتم الحجز عبر استمارة التقييم. الأسعار بالريال السعودي وقابلة للتحديث، ويسري السعر المعلن وقت الحجز.</p>
+<h4>4. المواعيد</h4><p class="mu">يُتفق على المواعيد مسبقاً مع الأكاديمية، ويُرجى إبلاغنا بأي تغيير قبل الموعد بوقت كافٍ.</p>
+<h4>5. مسؤولية ولي الأمر</h4><p class="mu">يلتزم ولي الأمر بتوفير جهاز واتصال إنترنت مناسبين وبيئة هادئة للطفل أثناء الحصة وتقديم بيانات صحيحة عنه.</p>
+<h4>6. طبيعة الخدمة</h4><p class="mu">الخدمات تعليمية وإرشادية، وهي لا تغني عن الفحص أو التشخيص الطبي المتخصص عند الحاجة.</p>
+<h4>7. التعديل</h4><p class="mu">يحق للأكاديمية تعديل هذه الشروط، ويُعد استمرار استخدام الخدمة موافقة على التعديل.</p>
+</details>
+<details><summary>سياسة الخصوصية</summary>
+<h4>البيانات التي نجمعها</h4><p class="mu">نجمع البيانات التي تقدمها عبر الاستمارة أو التواصل المباشر، مثل اسم ولي الأمر ووسيلة التواصل وعمر الطفل ومستواه الدراسي.</p>
+<h4>استخدام البيانات</h4><p class="mu">نستخدمها فقط للتواصل معك وتحديد مستوى الطفل وتنظيم الحصص ومتابعة تقدمه وتحسين خدماتنا.</p>
+<h4>المشاركة</h4><p class="mu">لا نبيع بياناتك ولا نشاركها مع أطراف خارجية إلا عند الضرورة لتقديم الخدمة أو إذا طُلب ذلك قانونياً.</p>
+<h4>حماية بيانات الأطفال</h4><p class="mu">نتعامل مع معلومات الأطفال بسرية ولا ننشر بياناتهم أو صورهم دون موافقة ولي الأمر.</p>
+<h4>حقوقك</h4><p class="mu">يمكنك طلب الاطلاع على بياناتك أو تعديلها أو حذفها بالتواصل معنا عبر البريد الإلكتروني أو واتساب.</p>
+</details>
+<details><summary>سياسة ملفات تعريف الارتباط</summary>
+<h4>ما هي؟</h4><p class="mu">ملفات نصية صغيرة قد تُخزَّن على جهازك لتحسين تجربة التصفح.</p>
+<h4>كيف نستخدمها؟</h4><p class="mu">قد تستخدم هذه الصفحة أو الخدمات الخارجية المرتبطة بها، مثل الخطوط ونماذج الحجز ومواقع التواصل، ملفات تعريف ارتباط خاصة بها لتشغيل الخدمة.</p>
+<h4>التحكم</h4><p class="mu">يمكنك حذف الملفات أو حظرها من إعدادات المتصفح، وقد يؤثر ذلك على عمل بعض الخدمات الخارجية.</p>
+</details>
+</div></section>
 
-document.getElementById("privacy-text").textContent = CONFIG.PRIVACY;
-document.getElementById("cookies-text").textContent = CONFIG.COOKIES;
+<section id="contact" class="contact"><div class="w">
+<h2>تواصل معنا</h2>
+<div class="grid">
+<div class="card">
+<a class="l" href="https://wa.me/201067797238" target="_blank" rel="noopener">📱 واتساب: 01067797238</a>
+<a class="l" href="mailto:amny20625@gmail.com">✉️ amny20625@gmail.com</a>
+<a class="l" href="https://saraautomation2026.github.io/sanad-academy/" target="_blank" rel="noopener">🌐 الموقع الإلكتروني</a>
+<a class="l" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">📝 استمارة التقييم</a>
+<p class="mu" style="margin-top:8px">🕛 مواعيد التواصل: يومياً من 12:00 صباحاً حتى 10:00 مساءً</p>
+<div class="soc">
+<a href="https://www.facebook.com/profile.php?id=61595325292341&amp;locale=ar_AR" target="_blank" rel="noopener">فيسبوك</a>
+<a href="https://www.instagram.com/sanad_kids_academy/?hl=ar" target="_blank" rel="noopener">إنستجرام</a>
+<a href="https://www.threads.com/@sanad.kids.academy" target="_blank" rel="noopener">ثريدز</a>
+<a href="https://www.pinterest.com/SandAcademyEg/" target="_blank" rel="noopener">بينتيريست</a>
+<a href="https://x.com/SanadAcademy_" target="_blank" rel="noopener">إكس</a>
+</div>
+</div>
+<div class="card" style="text-align:center">
+<h3>جروب أولياء الأمور</h3>
+<a href="https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+<img class="qr" src="qr-parents.png" alt="كود QR للانضمام إلى جروب أولياء الأمور" width="200" height="200">
+</a>
+<a class="btn b3" href="https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener">💬 انضم الآن</a>
+</div>
+</div>
+</div></section>
 
-document.getElementById("contact-email-val").textContent = CONFIG.EMAIL;
-document.getElementById("contact-email-link").href = "mailto:" + CONFIG.EMAIL;
-
-document.getElementById("contact-wa-val").textContent = CONFIG.DIRECT_WHATSAPP_NUMBER;
-document.getElementById("contact-wa-direct").href = CONFIG.DIRECT_WHATSAPP_URL;
-
-const webEl = document.getElementById("contact-web-link");
-const webValEl = document.getElementById("contact-web-val");
-if (CONFIG.WEBSITE_URL) {
-  webEl.href = CONFIG.WEBSITE_URL;
-  webValEl.textContent = CONFIG.WEBSITE_URL;
-} else {
-  webEl.removeAttribute("href");
-  webValEl.textContent = "يُضاف رابط GitHub Pages بعد التحديث";
-}
-
-document.getElementById("contact-hours-val").textContent = CONFIG.CONTACT_HOURS;
-
-document.getElementById("eval-top").href = CONFIG.EVAL_FORM;
-document.getElementById("eval-cta").href = CONFIG.EVAL_FORM;
-document.getElementById("wa-parents-top").href = CONFIG.PARENTS_WHATSAPP;
-document.getElementById("wa-parents-cta").href = CONFIG.PARENTS_WHATSAPP;
-
-document.getElementById("soc-fb").href = CONFIG.FACEBOOK;
-document.getElementById("soc-ig").href = CONFIG.INSTAGRAM;
-document.getElementById("soc-th").href = CONFIG.THREADS;
-document.getElementById("soc-pi").href = CONFIG.PINTEREST;
-document.getElementById("soc-x").href = CONFIG.X_ACCOUNT;
-
-document.getElementById("ages").textContent = CONFIG.AGES;
-document.getElementById("ages2").textContent = "نستقبل الأطفال " + CONFIG.AGES + "، وتحدد حصة التقييم المستوى المناسب لكل طفل.";
-document.getElementById("min").textContent = CONFIG.SESSION_MIN;
-document.getElementById("cur").textContent = CONFIG.CURRENCY;
-
-if (CONFIG.LOGO_SRC) {
-  document.querySelectorAll(".brand-badge, .cta-badge").forEach(el => {
-    const img = document.createElement("img");
-    img.src = CONFIG.LOGO_SRC;
-    img.alt = "شعار أكاديمية سند";
-    img.style.width = "100%";
-    img.style.height = "100%";
-    img.style.objectFit = "contain";
-    img.style.borderRadius = "12px";
-    img.style.background = "#fff";
-    el.innerHTML = "";
-    el.style.background = "#fff";
-    el.style.padding = "3px";
-    el.appendChild(img);
-  });
-}
-
-const qrContainer = document.getElementById("qr-container");
-if (CONFIG.QR_SRC) {
-  qrContainer.innerHTML = '<a href="' + CONFIG.PARENTS_WHATSAPP + '" target="_blank" rel="noopener"><img src="' + CONFIG.QR_SRC + '" alt="كود QR لجروب أولياء الأمور" style="width:176px;height:176px;object-fit:contain;border-radius:10px;display:block"></a>';
-} else {
-  const qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=" + encodeURIComponent(CONFIG.PARENTS_WHATSAPP);
-  qrContainer.innerHTML = '<a href="' + CONFIG.PARENTS_WHATSAPP + '" target="_blank" rel="noopener"><img src="' + qrApiUrl + '" alt="كود QR لجروب أولياء الأمور" style="width:176px;height:176px;object-fit:contain;border-radius:10px;display:block"></a>';
-}
-
-document.getElementById("pk").innerHTML = CONFIG.PACKAGES.map(p => {
-  const name = p.n === 1 ? "حصة واحدة" : p.n + " حصص";
-  const per = Math.round(p.price / p.n);
-  return '<div class="card' + (p.best ? ' best' : '') + '">' +
-    (p.best ? '<span class="tag">الأكثر طلباً</span>' : '') +
-    '<h3>' + name + '</h3>' +
-    '<div class="price">' + p.price + '</div>' +
-    '<p class="mu">' + (p.n > 1 ? 'بمعدل ' + per + ' للحصة' : 'للتجربة') + '</p>' +
-    '<a class="btn" href="' + CONFIG.EVAL_FORM + '" target="_blank" rel="noopener">احجز الآن</a>' +
-  '</div>';
-}).join("");
-
-document.getElementById("rev-list").innerHTML = CONFIG.REVIEWS.map(r =>
-  '<div class="card">' +
-    '<div class="stars">' + r.stars + '</div>' +
-    '<p class="mu">“' + r.text + '”</p>' +
-    '<div class="rev-author">' + r.author + '</div>' +
-    '<div class="rev-role">' + r.role + '</div>' +
-  '</div>'
-).join("");
-</script>
+<footer>© أكاديمية سند الرقمية — جميع الحقوق محفوظة</footer>
 </body>
 </html>
