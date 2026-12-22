@@ -20,10 +20,13 @@ h3{margin:0 0 8px;color:var(--gd);font-weight:800}
 p{margin:0 0 10px}
 .mu{color:var(--mu)}
 .hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;text-align:center;padding:56px 0}
-.brand-box{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,0.98);color:#134e4a;padding:16px 28px;border-radius:26px;box-shadow:0 12px 28px rgba(0,0,0,0.2);margin:0 auto 22px;max-width:640px;text-align:right}
-.brand-logo{width:128px;height:128px;border-radius:22px;background:#fff;padding:6px;object-fit:contain;flex-shrink:0;border:2px solid #e5e7eb}
-.brand-name{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:900;line-height:1.2;color:#0f766e}
-.brand-sub{font-size:1rem;font-weight:700;color:#b45309;margin-top:4px}
+.brand-box{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,0.98);color:#134e4a;padding:12px 20px;border-radius:22px;box-shadow:0 12px 28px rgba(0,0,0,0.2);margin:0 auto 22px;max-width:820px;text-align:right;flex-wrap:wrap}
+.brand-left{display:flex;align-items:center;gap:14px}
+.brand-logo{width:64px;height:64px;border-radius:14px;background:#fff;padding:4px;object-fit:contain;flex-shrink:0;border:2px solid #e5e7eb}
+.brand-name{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:900;line-height:1.2;color:#0f766e}
+.brand-sub{font-size:.95rem;font-weight:700;color:#b45309;margin-top:2px}
+.group-chip{display:inline-flex;align-items:center;gap:8px;background:#f0fdfa;color:#134e4a;border:1.5px solid #0f766e;padding:6px 12px;border-radius:999px;font-weight:800;font-size:.88rem;text-decoration:none}
+.group-chip img{width:24px;height:24px;border-radius:6px;object-fit:contain;background:#fff}
 .hero h1{font-size:clamp(1.6rem,4.5vw,2.6rem);margin:0 0 12px;font-weight:900}
 .hero p{max-width:720px;margin:0 auto 22px;opacity:.95}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -58,24 +61,34 @@ summary{cursor:pointer;font-weight:800;color:var(--gd)}
 .soc a{padding:6px 16px;border:1px solid var(--bd);border-radius:999px;text-decoration:none;font-weight:700;background:var(--soft)}
 .qr{max-width:200px;width:100%;border-radius:12px;background:#fff;padding:8px;display:block;margin:10px auto}
 footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top:1px solid var(--bd)}
-@media(max-width:600px){.brand-box{flex-direction:column;text-align:center;padding:16px}.brand-logo{width:110px;height:110px}.pro ul{columns:1}section{padding:32px 0}}
+@media(max-width:600px){.brand-box{flex-direction:column;text-align:center;padding:14px}.brand-left{flex-direction:column}.brand-logo{width:58px;height:58px}.pro ul{columns:1}section{padding:32px 0}}
+.promo{background:var(--a);color:#1f2937;text-align:center;font-weight:800;padding:10px 14px}
+.old{text-decoration:line-through;color:var(--mu);font-size:1.1rem;font-weight:600;margin-left:6px}
+.free{border:3px dashed var(--a);background:var(--soft);text-align:center}
 </style>
 </head>
 <body>
 
+<div class="promo">🎁 حصة تقييم مجانية • 💥 خصم 25% بمناسبة الانطلاق • 👭 خصم 20% للأصحاب والأخوات • ساري لآخر يناير للحجز المبكر للترم الثاني</div>
 <header class="hero">
 <div class="w">
 <div class="brand-box">
+<div class="brand-left">
 <img class="brand-logo" src="logo-sanad.jpg" alt="شعار أكاديمية سند الرقمية">
 <div>
 <div class="brand-name">أكاديمية سند الرقمية</div>
 <div class="brand-sub">تأسيس عربي • منهج لغتي</div>
 </div>
 </div>
+<a class="group-chip" href="https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+<img src="qr-parents.png" alt="شعار جروب أولياء الأمور">
+<span>جروب أولياء الأمور</span>
+</a>
+</div>
 <h1>أكاديمية سند الرقمية</h1>
 <p>حصص أونلاين مباشرة لتعليم الحروف والحركات والقراءة والكتابة ودعم مهارات منهج لغتي، مع متابعة واضحة لولي الأمر.</p>
 <div class="btns">
-<a class="btn b1" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">📝 احجز حصة تقييم الآن</a>
+<a class="btn b1" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">📝 احجز حصة تقييم مجانية الآن</a>
 <a class="btn b2" href="https://chat.whatsapp.com/HZPPlyOaB7TIGTMBu26YA4?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener">💬 جروب أولياء الأمور</a>
 </div>
 </div>
@@ -85,7 +98,7 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top
 <h2>من نحن — أكاديمية سند الرقمية</h2>
 <div class="card">
 <p>أكاديمية سند الرقمية منصة تعليمية متخصصة في تأسيس الأطفال في القراءة والكتابة والنطق والتهيئة الدراسية ومساندة منهج لغتي أونلاين.</p>
-<p>نبدأ بتقييم مبدئي لمستوى الطفل، ثم نضع خطة متابعة تناسب احتياجاته، ونقدّم جلسات مرنة تراعي وقت الأسرة وقدرة الطفل على التركيز.</p>
+<p>نبدأ بتقييم مجاني لمستوى الطفل، ثم نضع خطة متابعة تناسب احتياجاته، ونقدّم جلسات مرنة تراعي وقت الأسرة وقدرة الطفل على التركيز.</p>
 </div>
 </div></section>
 
@@ -113,7 +126,7 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top
 <section id="how"><div class="w">
 <h2>كيف نبدأ؟</h2>
 <div class="card steps">
-<div class="step"><div class="num">1</div><div><h3>حصة تقييم</h3><p class="mu" style="margin:0">نتعرف على مستوى الطفل ونحدد نقطة البداية المناسبة له.</p></div></div>
+<div class="step"><div class="num">1</div><div><h3>حصة تقييم مجانية 🎁</h3><p class="mu" style="margin:0">نتعرف على مستوى الطفل ونحدد نقطة البداية المناسبة له.</p></div></div>
 <div class="step"><div class="num">2</div><div><h3>اختيار الباقة</h3><p class="mu" style="margin:0">نتفق على عدد الحصص ومواعيد تناسب وقت الأسرة.</p></div></div>
 <div class="step"><div class="num">3</div><div><h3>حصص مباشرة</h3><p class="mu" style="margin:0">حصص تفاعلية قصيرة ومنظمة تناسب تركيز الطفل.</p></div></div>
 </div>
@@ -121,13 +134,14 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top
 
 <section id="packages"><div class="w">
 <h2>الباقات</h2>
-<p class="mu">مدة الحصة 45 دقيقة. الأسعار بالريال السعودي.</p>
+<p class="mu">مدة الحصة 45 دقيقة. الأسعار بالريال السعودي بعد خصم 25% بمناسبة الانطلاق (ساري لآخر يناير للحجز المبكر للترم الثاني)، وخصم 20% للأصحاب والأخوات.</p>
+<div class="card free" style="margin-bottom:22px"><h3>🎁 حصة التقييم مجانية لكل طفل جديد</h3><p style="margin:0">خصم 25% بمناسبة الانطلاق وخصم 20% للأصحاب والأخوات — العرض ساري حتى آخر يناير للحجز المبكر للترم الثاني. ابدئي بحصة التقييم المجانية ثم اختاري الباقة المناسبة.</p><a class="btn b1" style="margin-top:12px" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجزي حصة التقييم المجانية</a></div>
 <div class="pkgs">
 
 <div class="pkg pro">
 <span class="badge">🔥 الأكثر طلباً</span>
 <h3>الباقة البرو المميزة</h3>
-<div class="pr">490 <small>ريال سعودي — 12 حصة برو</small></div>
+<div class="pr"><span class="old">490</span>367.5 <small>ريال سعودي — 12 حصة برو</small></div>
 <ul>
 <li>إشراف أخصائية تخاطب وصعوبات تعلم ومعلمة تأسيس بخبرة 8 سنوات.</li>
 <li>تأسيس القراءة والكتابة ومساندة منهج لغتي.</li>
@@ -136,6 +150,7 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top
 <li>تنمية الانتباه والتركيز وتشتت الانتباه.</li>
 <li>تنمية المهارات الإدراكية واللغوية.</li>
 <li>مراعاة الفروق الفردية واحتياجات كل طفل.</li>
+<li>🎁 <strong>هدية مجانية:</strong> لعبة تفاعلية «رحلة كتابة اسمي» مجهزة باسم طفلك، يتعلم بها كتابة اسمه حرفاً حرفاً.</li>
 <li><strong>جلسة إرشادية شهرية ثلاثية</strong> تجمع الأخصائية وولي الأمر ومعلم الطفل لتوضيح نقاط القوة والضعف وخطة التحسين.</li>
 </ul>
 <a class="btn b1" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الباقة البرو</a>
@@ -143,28 +158,28 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top
 
 <div class="pkg">
 <h3>الباقة الاقتصادية</h3>
-<div class="pr">380 <small>ريال — 12 حصة</small></div>
+<div class="pr"><span class="old">380</span>285 <small>ريال — 12 حصة</small></div>
 <ul><li>12 حصة عادية، مدة الحصة 45 دقيقة.</li><li>تأسيس ومساندة منهج لغتي.</li></ul>
 <a class="btn b3" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الآن</a>
 </div>
 
 <div class="pkg">
 <h3>باقة 8 حصص</h3>
-<div class="pr">260 <small>ريال</small></div>
+<div class="pr"><span class="old">260</span>195 <small>ريال</small></div>
 <ul><li>8 حصص، مدة الحصة 45 دقيقة.</li></ul>
 <a class="btn b3" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الآن</a>
 </div>
 
 <div class="pkg">
 <h3>باقة 4 حصص</h3>
-<div class="pr">140 <small>ريال</small></div>
+<div class="pr"><span class="old">140</span>105 <small>ريال</small></div>
 <ul><li>4 حصص، مدة الحصة 45 دقيقة.</li></ul>
 <a class="btn b3" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الآن</a>
 </div>
 
 <div class="pkg">
-<h3>حصة واحدة (للتجربة)</h3>
-<div class="pr">40 <small>ريال</small></div>
+<h3>حصة واحدة</h3>
+<div class="pr"><span class="old">40</span>30 <small>ريال</small></div>
 <ul><li>حصة واحدة، مدة الحصة 45 دقيقة.</li></ul>
 <a class="btn b3" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">احجز الآن</a>
 </div>
@@ -175,9 +190,11 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top
 <section id="faq"><div class="w">
 <h2>الأسئلة الشائعة</h2>
 <details><summary>كم مدة الحصة؟</summary><p class="mu">مدة الحصة 45 دقيقة، مباشرة أونلاين.</p></details>
-<details><summary>كيف أبدأ مع طفلي؟</summary><p class="mu">تبدأ بحجز حصة تقييم عبر الاستمارة، ثم نتفق على الباقة والمواعيد المناسبة.</p></details>
-<details><summary>ما الفرق بين الباقة البرو والباقة الاقتصادية؟</summary><p class="mu">الباقة البرو (490 ريال) بإشراف أخصائية تخاطب وصعوبات تعلم ومعلمة تأسيس بخبرة 8 سنوات، وتركز على التخاطب وصعوبات التعلم وتنمية الانتباه والتركيز ومراعاة الفروق الفردية، وتشمل جلسة إرشادية شهرية ثلاثية مع ولي الأمر ومعلم الطفل.</p></details>
-<details><summary>هل يمكن تجربة حصة قبل الاشتراك؟</summary><p class="mu">نعم، تتوفر حصة واحدة للتجربة بسعر 40 ريالاً سعودياً.</p></details>
+<details><summary>كيف أبدأ مع طفلي؟</summary><p class="mu">تبدأ بحجز حصة تقييم مجانية عبر الاستمارة، ثم نتفق على الباقة والمواعيد المناسبة.</p></details>
+<details><summary>ما الفرق بين الباقة البرو والباقة الاقتصادية؟</summary><p class="mu">الباقة البرو (367.5 ريال بعد الخصم) بإشراف أخصائية تخاطب وصعوبات تعلم ومعلمة تأسيس بخبرة 8 سنوات، وتركز على التخاطب وصعوبات التعلم وتنمية الانتباه والتركيز ومراعاة الفروق الفردية، وتشمل جلسة إرشادية شهرية ثلاثية مع ولي الأمر ومعلم الطفل.</p></details>
+<details><summary>هل يمكن تجربة الخدمة قبل الاشتراك؟</summary><p class="mu">نعم، حصة التقييم مجانية، نتعرف فيها على مستوى طفلك ثم نقترح الباقة المناسبة.</p></details>
+<details><summary>ما هي هدية الباقة البرو؟</summary><p class="mu">كل من يحجز الباقة البرو يحصل على لعبة تفاعلية «رحلة كتابة اسمي» مجهزة باسم طفله، يتتبع فيها الحروف ثم يكتب اسمه بنفسه ويجمع النجوم.</p></details>
+<details><summary>هل يوجد خصم حالياً؟</summary><p class="mu">نعم، خصم 25% على جميع الباقات بمناسبة الانطلاق، وخصم 20% للأصحاب والأخوات — والعرض ساري حتى آخر يناير للحجز المبكر للترم الثاني.</p></details>
 <details><summary>ما العملات المعتمدة في الأسعار؟</summary><p class="mu">جميع الأسعار بالريال السعودي.</p></details>
 </div></section>
 
@@ -194,7 +211,7 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top
 <details open><summary>شروط الخدمة</summary>
 <h4>1. القبول</h4><p class="mu">باستخدامك موقع أكاديمية سند الرقمية أو حجزك أي حصة فإنك توافق على هذه الشروط.</p>
 <h4>2. الخدمة</h4><p class="mu">تقدم الأكاديمية حصص تعليمية أونلاين مباشرة للأطفال، مدة الحصة 45 دقيقة، وفق الباقة التي يختارها ولي الأمر.</p>
-<h4>3. الحجز والأسعار</h4><p class="mu">يتم الحجز عبر استمارة التقييم. الأسعار بالريال السعودي وقابلة للتحديث، ويسري السعر المعلن وقت الحجز.</p>
+<h4>3. الحجز والأسعار</h4><p class="mu">يتم الحجز عبر استمارة التقييم المجانية. الأسعار بالريال السعودي وقابلة للتحديث، ويسري السعر المعلن وقت الحجز.</p>
 <h4>4. المواعيد</h4><p class="mu">يُتفق على المواعيد مسبقاً مع الأكاديمية، ويُرجى إبلاغنا بأي تغيير قبل الموعد بوقت كافٍ.</p>
 <h4>5. مسؤولية ولي الأمر</h4><p class="mu">يلتزم ولي الأمر بتوفير جهاز واتصال إنترنت مناسبين وبيئة هادئة للطفل أثناء الحصة وتقديم بيانات صحيحة عنه.</p>
 <h4>6. طبيعة الخدمة</h4><p class="mu">الخدمات تعليمية وإرشادية، وهي لا تغني عن الفحص أو التشخيص الطبي المتخصص عند الحاجة.</p>
@@ -221,7 +238,7 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.9rem;border-top
 <a class="l" href="https://wa.me/201067797238" target="_blank" rel="noopener">📱 واتساب: 01067797238</a>
 <a class="l" href="mailto:amny20625@gmail.com">✉️ amny20625@gmail.com</a>
 <a class="l" href="https://saraautomation2026.github.io/sanad-academy/" target="_blank" rel="noopener">🌐 الموقع الإلكتروني</a>
-<a class="l" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">📝 استمارة التقييم</a>
+<a class="l" href="https://forms.gle/bvGRFQmswSxgRjNz6" target="_blank" rel="noopener">📝 استمارة التقييم المجانية</a>
 <p class="mu" style="margin-top:8px">🕛 مواعيد التواصل: يومياً من 12:00 صباحاً حتى 10:00 مساءً</p>
 <div class="soc">
 <a href="https://www.facebook.com/profile.php?id=61595325292341&amp;locale=ar_AR" target="_blank" rel="noopener">فيسبوك</a>
