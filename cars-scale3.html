@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقياس كارز (CARS) — أكاديمية سند الرقمية</title>
+  <style>
+    :root{
+      --cream:#fbf7ef;
+      --card:#fffdf9;
+      --ink:#26211b;
+      --muted:#6d6357;
+      --line:#e5dac7;
+      --accent:#4f9d7a;
+      --accent-soft:#f3ece0;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+    .wrap{max-width:1020px;margin:auto;padding:18px}
+    .head{
+      background:var(--card);border:1.5px solid var(--line);border-bottom:4px solid var(--accent);
+      padding:18px 22px;border-radius:22px;display:flex;align-items:center;gap:14px
+    }
+    .logo{width:74px;height:74px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:5px;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+    .logo img{width:100%;height:100%;object-fit:contain}
+    .head h1{margin:0;font-size:1.3rem}
+    .head p{margin:3px 0 0;font-size:.9rem;color:var(--muted)}
+    .notice{background:#fff8e6;border:1px solid #efd38c;color:#6c4b0b;padding:11px 16px;border-radius:15px;margin:14px 0;font-size:.88rem}
+    .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;margin:14px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
+    input,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;background:#fff}
+    .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:16px}
+    .item{border:1.5px solid var(--line);border-radius:15px;padding:12px;background:#fff}
+    .item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-weight:700;font-size:.91rem}
+    .score-chip{background:var(--cream);border:1px solid var(--line);padding:2px 9px;border-radius:999px;font-size:.82rem}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    button{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;font-family:inherit}
+    .btn-main{background:#5a4b81;color:#fff}
+    .btn-wa{background:var(--accent);color:#fff}
+    .btn-soft{background:var(--accent-soft);color:#3a3126;border:1px solid var(--line)}
+    .result-box{display:none;margin-top:18px;border-top:2px dashed var(--line);padding-top:16px}
+    .result-box.show{display:block}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+    .kpi{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:12px}
+    .kpi b{display:block;font-size:1.22rem;color:#5a4b81}
+    canvas{width:100%;max-height:310px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+    pre{white-space:pre-wrap;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;font-family:inherit;font-size:.9rem;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="logo">
+        <img id="cars-logo" src="./logo-sanad.jpg" alt="" />
+      </div>
+      <div>
+        <h1>مقياس كارز (CARS) للتقدير الأولي</h1>
+        <p>أداة ملاحظة تربوية لغرف التربية الخاصة — أكاديمية سند الرقمية</p>
+      </div>
+    </header>
+
+    <div class="notice">
+      ملاحظة مهنية: هذا التقييم مؤشر أولي وملاحظة تربوية داخل الأكاديمية وليس تشخيصاً طبياً نهائياً.
+    </div>
+
+    <section class="card">
+      <div class="grid-3">
+        <div>
+          <label>اسم الطفل *</label>
+          <input id="child-name" type="text" placeholder="مثال: عمر أحمد" />
+        </div>
+        <div>
+          <label>العمر</label>
+          <input id="child-age" type="text" placeholder="مثال: 5 سنوات" />
+        </div>
+        <div>
+          <label>اسم المعلمة / الأخصائية</label>
+          <input id="teacher-name" type="text" placeholder="اكتبي اسمكِ هنا" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:12px">
+        <div>
+          <label>الباقة المقترحة لولي الأمر</label>
+          <select id="package-select">
+            <option value="الباقة البرو المميزة (12 حصة)">الباقة البرو المميزة (12 حصة)</option>
+            <option value="الباقة الاقتصادية (12 حصة)">الباقة الاقتصادية (12 حصة)</option>
+            <option value="باقة 8 حصص">باقة 8 حصص</option>
+            <option value="باقة 4 حصص">باقة 4 حصص</option>
+          </select>
+        </div>
+        <div style="grid-column:span 2">
+          <label>ملاحظات سريعة أثناء الجلسة</label>
+          <input id="session-notes" type="text" placeholder="مثال: استجابة محدودة للنداء، حاجة لخطة تواصل بصري مكثفة" />
+        </div>
+      </div>
+
+      <div class="items" id="items-wrap"></div>
+
+      <div class="btns">
+        <button class="btn-main" type="button" onclick="calcCARS()">احسب النتيجة والمنحنى البياني</button>
+        <button class="btn-wa" type="button" onclick="sendWA()">إرسال التقرير لواتساب الإدارة</button>
+        <button class="btn-soft" type="button" onclick="copyReport()">نسخ التقرير</button>
+        <button class="btn-soft" type="button" onclick="resetCARS()">إعادة تعيين</button>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <div class="kpis">
+          <div class="kpi"><span style="color:var(--muted);font-size:.84rem">الدرجة الكلية</span><b id="kpi-total">0.0 / 60</b></div>
+          <div class="kpi"><span style="color:var(--muted);font-size:.84rem">نسبة الاحتياج للتدخل</span><b id="kpi-pct">0%</b></div>
+          <div class="kpi"><span style="color:var(--muted);font-size:.84rem">المؤشر التربوي</span><b id="kpi-level">-</b></div>
+          <div class="kpi"><span style="color:var(--muted);font-size:.84rem">الباقة المرشحة</span><b id="kpi-pkg" style="font-size:1rem">-</b></div>
+        </div>
+        <canvas id="cars-chart" width="940" height="300"></canvas>
+        <pre id="report-text"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ADMIN_WA = '201067797238';
+    const FALLBACK_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#fbf7ef"/><path d="M60 18 L92 32 V62 C92 82 78 96 60 104 C42 96 28 82 28 62 V32 Z" fill="#e6f4ec" stroke="#4f9d7a" stroke-width="5"/><circle cx="60" cy="58" r="14" fill="#5a4b81"/><text x="60" y="64" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif" font-weight="bold">سند</text></svg>');
+    const logoEl = document.getElementById('cars-logo');
+    const candidates = ['./logo-sanad.jpg', './شعار اكاديمية سند 1.jpg'];
+    let cIdx = 0;
+    logoEl.onerror = () => {
+      cIdx += 1;
+      if (cIdx < candidates.length) logoEl.src = candidates[cIdx];
+      else { logoEl.onerror = null; logoEl.src = FALLBACK_LOGO; }
+    };
+
+    const ITEMS = [
+      '1. العلاقات مع الآخرين','2. التقليد','3. الاستجابة الانفعالية','4. استخدام الجسم','5. استخدام الأشياء',
+      '6. التكيف مع التغيير','7. الاستجابة البصرية','8. الاستجابة السمعية','9. التذوق والشم واللمس','10. الخوف والعصبية',
+      '11. التواصل اللفظي','12. التواصل غير اللفظي','13. مستوى النشاط','14. مستوى وثبات الاستجابة الفكرية','15. الانطباع العام'
+    ];
+
+    function renderItems(){
+      const wrap = document.getElementById('items-wrap');
+      wrap.innerHTML = ITEMS.map((label, idx) => `
+        <div class="item">
+          <div class="item-top"><span>${label}</span><span class="score-chip" id="val-${idx}">1.0</span></div>
+          <select class="cars-score" data-idx="${idx}" onchange="document.getElementById('val-'+${idx}).textContent=Number(this.value).toFixed(1)">
+            <option value="1">1 — ضمن الطبيعي</option>
+            <option value="1.5">1.5 — انحراف طفيف جداً</option>
+            <option value="2">2 — انحراف طفيف</option>
+            <option value="2.5">2.5 — متوسط إلى طفيف</option>
+            <option value="3">3 — انحراف متوسط</option>
+            <option value="3.5">3.5 — متوسط إلى شديد</option>
+            <option value="4">4 — انحراف شديد</option>
+          </select>
+        </div>
+      `).join('');
+    }
+    renderItems();
+
+    function getScores(){ return [...document.querySelectorAll('.cars-score')].map(s => Number(s.value)); }
+    function classify(total){
+      if(total < 30) return 'حد أدنى / متابعة وقائية';
+      if(total <= 36.5) return 'أعراض خفيفة إلى متوسطة — يتطلب خطة تدخل';
+      return 'أعراض متوسطة إلى شديدة — يتطلب تدخلاً مكثفاً عاجلاً';
+    }
+
+    function buildReport(scores, total, pct, level, pkg){
+      const child = document.getElementById('child-name').value.trim() || 'طفل بدون اسم';
+      const age = document.getElementById('child-age').value.trim() || 'غير محدد';
+      const teacher = document.getElementById('teacher-name').value.trim() || 'غير مذكور';
+      const notes = document.getElementById('session-notes').value.trim() || 'لا توجد ملاحظات إضافية';
+      const high = ITEMS.map((name, i) => ({ name, v: scores[i] })).filter(x => x.v >= 3).sort((a,b) => b.v - a.v);
+      const mid = ITEMS.map((name, i) => ({ name, v: scores[i] })).filter(x => x.v >= 2 && x.v < 3);
+
+      return [
+        'أكاديمية سند الرقمية | تقرير ملاحظة مقياس CARS',
+        `اسم الطفل: ${child} | العمر: ${age}`,
+        `الأخصائية / المعلمة: ${teacher}`,
+        `الدرجة الكلية: ${total.toFixed(1)} من 60 (${pct}% من سقف المقياس)`,
+        `المؤشر التربوي: ${level}`,
+        '',
+        'أبرز البنود الأعلى احتياجاً للتدخل المبكر:',
+        high.length ? high.map(x => `- ${x.name}: ${x.v.toFixed(1)}/4`).join('\n') : '- لا توجد بنود بدرجة 3+ حالياً',
+        '',
+        'بنود تحتاج متابعة منتظمة:',
+        mid.length ? mid.map(x => `- ${x.name}: ${x.v.toFixed(1)}/4`).join('\n') : '- مستقرة نسبياً',
+        '',
+        `ملاحظات الجلسة: ${notes}`,
+        `الباقة المقترحة: ${pkg}`,
+        '',
+        'تنويه: أداة متابعة تربوية داخل أكاديمية سند وليست تشخيصاً طبياً نهائياً.'
+      ].join('\n');
+    }
+
+    function drawChart(scores){
+      const c = document.getElementById('cars-chart');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0,0,w,h);
+      const padL = 46, padR = 20, padT = 24, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const y3 = padT + plotH * (1 - (3 - 1) / 3);
+      ctx.fillStyle = 'rgba(185, 28, 28, 0.08)';
+      ctx.fillRect(padL, padT, plotW, y3 - padT);
+      ctx.strokeStyle = '#e5dac7';
+      ctx.lineWidth = 1;
+      [1,2,3,4].forEach(v => {
+        const y = padT + plotH * (1 - (v - 1) / 3);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = '#5c5246'; ctx.font = '12px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(String(v), padL - 8, y + 4);
+      });
+      ctx.strokeStyle = '#4f9d7a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const pts = scores.map((v, i) => {
+        const x = padL + (plotW * i) / (scores.length - 1);
+        const y = padT + plotH * (1 - (v - 1) / 3);
+        if(i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        return { x, y, v, i };
+      });
+      ctx.stroke();
+      pts.forEach(p => {
+        ctx.fillStyle = p.v >= 3 ? '#b91c1c' : '#5a4b81';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3a3229'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(String(p.i + 1), p.x, h - 14);
+      });
+    }
+
+    function calcCARS(){
+      const scores = getScores();
+      const total = scores.reduce((a,b) => a + b, 0);
+      const pct = Math.round((total / 60) * 100);
+      const level = classify(total);
+      const pkg = document.getElementById('package-select').value;
+      document.getElementById('kpi-total').textContent = `${total.toFixed(1)} / 60`;
+      document.getElementById('kpi-pct').textContent = `${pct}%`;
+      document.getElementById('kpi-level').textContent = level;
+      document.getElementById('kpi-pkg').textContent = pkg;
+      document.getElementById('report-text').textContent = buildReport(scores, total, pct, level, pkg);
+      document.getElementById('result-box').classList.add('show');
+      drawChart(scores);
+    }
+
+    function sendWA(){
+      calcCARS();
+      const txt = encodeURIComponent(document.getElementById('report-text').textContent);
+      window.open(`https://wa.me/${ADMIN_WA}?text=${txt}`, '_blank', 'noopener');
+    }
+    function copyReport(){
+      calcCARS();
+      const txt = document.getElementById('report-text').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => alert('تم نسخ التقرير.')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+    function fallbackCopy(txt){
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      alert('تم نسخ التقرير.');
+    }
+    function resetCARS(){
+      document.querySelectorAll('.cars-score').forEach((s, i) => { s.value = '1'; document.getElementById('val-'+i).textContent = '1.0'; });
+      document.getElementById('result-box').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
