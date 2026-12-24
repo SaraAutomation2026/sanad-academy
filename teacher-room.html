@@ -1,132 +1,732 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>غرفة المعلمة | أكاديمية سند</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--g:#0f766e;--gd:#134e4a;--a:#f59e0b;--bg:#fffdf8;--tx:#1f2937;--cd:#fff;--bd:#e5e7eb}
-@media(prefers-color-scheme:dark){:root{--bg:#10201f;--tx:#f3f4f6;--cd:#17302e;--bd:#2b4745;--gd:#7be0d4}}
-*{box-sizing:border-box}body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:grid;place-items:center;padding:18px}
-.box{width:100%;max-width:460px;background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:28px;text-align:center}
-img{width:130px;max-width:55%;height:auto;background:#fff;border-radius:14px;padding:4px}
-h1{color:var(--gd);font-size:1.5rem;margin:8px 0}
-input{width:100%;padding:13px;border-radius:14px;border:2px solid var(--bd);font:inherit;font-size:1.1rem;text-align:center;direction:ltr;background:var(--bg);color:var(--tx);margin:10px 0}
-.btn{display:block;width:100%;padding:13px;border-radius:999px;border:0;background:var(--g);color:#fff;font:inherit;font-weight:900;text-decoration:none;margin-top:10px;cursor:pointer;font-size:1rem}
-.btn.o{background:var(--a);color:#1f2937}
-.err{color:#b91c1c;font-weight:700;min-height:1.6em}
-.role{color:var(--g);font-weight:700;margin:0 0 10px}
-.hide{display:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية سند الرقمية — بوابة المعلمات والألعاب</title>
+  <style>
+    :root{
+      --bg:#f4f9f6;--card:#ffffff;--ink:#1b2e26;--muted:#587066;
+      --pistachio:#68b691;--pistachio-dark:#2f6f52;--pistachio-soft:#e6f5ed;
+      --sp-bg:#f7f4fc;--sp-line:#dfd5f2;--sp-ink:#5538a8;--sp-pill:#ece5fb;
+      --gold:#e59a1a;--line:#cfe3d8;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+    .wrap{max-width:1240px;margin:auto;padding:18px}
+    .hero{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+      background:linear-gradient(135deg,#b7dfc9 0%,#d8efe3 58%,#edf8f2 100%);
+      color:#163326;border:1.5px solid #9ec9b2;
+      padding:20px 24px;border-radius:26px;box-shadow:0 10px 24px rgba(47,111,82,.10)
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo-box{width:78px;height:78px;border-radius:22px;background:#fff;border:1.5px solid #b7dfc9;padding:6px;display:grid;place-items:center;overflow:hidden}
+    .logo-box img{width:100%;height:100%;object-fit:contain}
+    .hero h1{margin:0;font-size:1.42rem;color:#143023}
+    .hero p{margin:3px 0 0;font-size:.93rem;color:#355949;font-weight:600}
+    .actions{display:flex;flex-wrap:wrap;gap:8px}
+    button,select,input,textarea{font-family:inherit}
+    .btn{border:0;border-radius:13px;padding:10px 14px;font-weight:700;cursor:pointer;transition:.16s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .btn-gold{background:var(--gold);color:#1b2e26}
+    .btn-white{background:#fff;color:#1b2e26;border:1px solid #b8d8c7}
+    .btn-ghost{background:#ffffffcc;color:#1b2e26;border:1.5px solid #9bc5ae}
+    .btn-pistachio{background:var(--pistachio-dark);color:#fff}
+    .btn-soft{background:var(--pistachio-soft);color:var(--pistachio-dark)}
+    .btn-sm{padding:6px 11px;font-size:.82rem;border-radius:10px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+    .stat b{display:block;font-size:1.4rem;color:var(--pistachio-dark)}
+    .section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin:16px 0}
+    .sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+    .sec-head h2{margin:0;font-size:1.15rem;color:var(--pistachio-dark)}
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+    .filters input,.filters select{padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fafdfb;min-width:210px}
+    .teachers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+    .t-card{border:1.5px solid var(--line);border-radius:22px;padding:16px;background:linear-gradient(180deg,#fff 0%,#f7fbf9 100%);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+    .t-card.special{background:linear-gradient(180deg,#fff 0%,var(--sp-bg) 100%);border-color:var(--sp-line)}
+    .t-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .t-name{margin:0;font-size:1.06rem}
+    .pill{background:var(--pistachio-soft);color:var(--pistachio-dark);padding:4px 11px;border-radius:999px;font-size:.78rem;font-weight:800}
+    .t-card.special .pill{background:var(--sp-pill);color:var(--sp-ink)}
+    .meta-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .mini-link{font-size:.8rem;font-weight:700;padding:4px 9px;border-radius:9px;background:#eef6f1;color:var(--pistachio-dark);text-decoration:none}
+    .t-card.special .mini-link{background:var(--sp-pill);color:var(--sp-ink)}
+    .links-box{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+    .game-link{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:8px 12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+    .t-foot{display:flex;flex-wrap:wrap;gap:7px;padding-top:8px;border-top:1px dashed var(--line)}
+    .games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .g-card{border:1.5px solid var(--line);border-radius:20px;padding:15px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .g-path{font-size:.78rem;color:var(--muted);background:#f2f7f4;padding:5px 9px;border-radius:9px;word-break:break-all}
+    .modal-bg{position:fixed;inset:0;background:rgba(20,35,28,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+    .modal-bg.open{display:flex}
+    .modal{background:#fff;border-radius:24px;max-width:620px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+    .modal.wide{max-width:1060px;background:#fbf7ef;border:2px solid #e5dac7}
+    .field{margin-bottom:11px}
+    .field label{display:block;font-weight:700;margin-bottom:4px;font-size:.88rem}
+    .field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .check{display:flex;align-items:center;gap:8px;background:#f7fbf9;border:1px solid var(--line);padding:8px 10px;border-radius:11px;font-size:.86rem}
+    .modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+    .muted{color:var(--muted);font-size:.84rem}
+
+    .cars-embed .head{background:#fffdf9;border:1.5px solid #e5dac7;border-bottom:4px solid #4f9d7a;padding:18px 22px;border-radius:22px;display:flex;align-items:center;gap:14px}
+    .cars-embed .logo{width:74px;height:74px;border-radius:18px;background:#fff;border:1px solid #e5dac7;padding:5px;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+    .cars-embed .logo img{width:100%;height:100%;object-fit:contain}
+    .cars-embed .head h1{margin:0;font-size:1.3rem;color:#26211b}
+    .cars-embed .head p{margin:3px 0 0;font-size:.9rem;color:#6d6357}
+    .cars-embed .notice{background:#fff8e6;border:1px solid #efd38c;color:#6c4b0b;padding:11px 16px;border-radius:15px;margin:14px 0;font-size:.88rem}
+    .cars-embed .card{background:#fffdf9;border:1.5px solid #e5dac7;border-radius:22px;padding:20px;margin:14px 0;color:#26211b}
+    .cars-embed .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .cars-embed .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:16px}
+    .cars-embed .item{border:1.5px solid #e5dac7;border-radius:15px;padding:12px;background:#fff}
+    .cars-embed .item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-weight:700;font-size:.91rem}
+    .cars-embed .score-chip{background:#fbf7ef;border:1px solid #e5dac7;padding:2px 9px;border-radius:999px;font-size:.82rem}
+    .cars-embed .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .cars-embed .btn-main{background:#5a4b81;color:#fff}
+    .cars-embed .btn-wa{background:#4f9d7a;color:#fff}
+    .cars-embed .btn-soft{background:#f3ece0;color:#3a3126;border:1px solid #e5dac7}
+    .cars-embed .result-box{display:none;margin-top:18px;border-top:2px dashed #e5dac7;padding-top:16px}
+    .cars-embed .result-box.show{display:block}
+    .cars-embed .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+    .cars-embed .kpi{background:#fff;border:1.5px solid #e5dac7;border-radius:15px;padding:12px}
+    .cars-embed .kpi b{display:block;font-size:1.22rem;color:#5a4b81}
+    .cars-embed canvas{width:100%;max-height:310px;border:1.5px solid #e5dac7;border-radius:16px;background:#fff}
+    .cars-embed pre{white-space:pre-wrap;background:#fff;border:1.5px solid #e5dac7;border-radius:16px;padding:14px;font-family:inherit;font-size:.9rem;margin-top:12px}
+  </style>
 </head>
 <body>
-<main class="box">
-  <img src="https://saraautomation2026.github.io/sanad-academy/logo-sanad.jpg"
-       onerror="this.onerror=null;this.src='logo-sanad.jpg';"
-       alt="شعار أكاديمية سند">
-  <div id="login">
-    <h1>غرفة المعلمة</h1>
-    <p>اكتبي الكود الخاص بكِ لعرض غرفتك.</p>
-    <input id="code" type="text" autocomplete="off" placeholder="RANIA-101" aria-label="كود المعلمة">
-    <div class="err" id="err" role="alert"></div>
-    <button class="btn" id="go" type="button">دخول</button>
-  </div>
-  <div id="room" class="hide">
-    <h1 id="nm"></h1>
-    <p class="role" id="rl"></p>
-    <a class="btn o" id="meet" target="_blank" rel="noopener">🎥 ادخلي غرفة التدريس (Google Meet)</a>
-    <a class="btn" id="game" target="_blank" rel="noopener">🎮 لعبة التقييم الخاصة بتخصصك</a>
-    <a class="btn" id="form" target="_blank" rel="noopener">📝 نموذج تسجيل الحضور</a>
-    <button class="btn" id="out" type="button" style="background:#6b7280">تسجيل الخروج</button>
-  </div>
-</main>
-<script>
-const DEFAULT_FORM = "https://forms.gle/79Yheajkg3em6AKd8";
-const TEACHERS = {
-  "RANIA-101": {
-    name: "ميس رانيا",
-    role: "تربية خاصة",
-    meet: "https://meet.google.com/uha-vrwc-qcg",
-    game: "./sanad_pro_ablls4_assessment.html",
-    form: DEFAULT_FORM
-  },
-  "LAMIA-102": {
-    name: "ميس لمياء",
-    role: "تربية خاصة",
-    meet: "https://meet.google.com/jbh-ymmd-cyv",
-    game: "./sanad_pro_ablls4_assessment.html",
-    form: DEFAULT_FORM
-  },
-  "EMAN-103": {
-    name: "ميس إيمان سامي",
-    role: "تأسيس عام + لغتي",
-    meet: "https://meet.google.com/tis-cpfk-mge",
-    game: "./moghamarat_alhoroo24f_sanad.html",
-    form: DEFAULT_FORM
-  },
-  "MARWA-104": {
-    name: "ميس مروة",
-    role: "تأسيس عام + لغتي",
-    meet: "https://meet.google.com/hzo-yztx-ssf",
-    game: "./moghamarat_alhoroo24f_sanad.html",
-    form: DEFAULT_FORM
-  },
-  "HALA-105": {
-    name: "ميس هالة",
-    role: "تأسيس عام + لغتي",
-    meet: "https://meet.google.com/jrz-phhb-vjq",
-    game: "./moghamarat_alhoroo24f_sanad.html",
-    form: DEFAULT_FORM
-  },
-  "FATHIA-106": {
-    name: "ميس فتحية",
-    role: "تأسيس عام + لغتي",
-    meet: "https://meet.google.com/nwm-fqsg-fkh",
-    game: "./moghamarat_alhoroo24f_sanad.html",
-    form: DEFAULT_FORM
-  },
-  "NESREEN-108": {
-    name: "ميس نسرين حسن عبد الخالق",
-    role: "تأسيس عام",
-    meet: "https://meet.google.com/gkc-moqo-jmt",
-    game: "./moghamarat_alhoroo24f_sanad.html",
-    form: DEFAULT_FORM
-  },
-  "YASMIN-109": {
-    name: "دكتورة ياسمين صلاح",
-    role: "إرشاد تربوي وأسري",
-    meet: "https://meet.google.com/zhd-pevk-adg",
-    game: "./sanad_pro_ablls4_assessment.html",
-    form: DEFAULT_FORM
-  }
-};
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">
+        <div class="logo-box">
+          <img id="portal-logo" src="./logo-sanad.jpg" alt="" />
+        </div>
+        <div>
+          <h1>أكاديمية سند الرقمية</h1>
+          <p>بوابة المعلمات • ألعاب التأسيس • مقاييس التقييم</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-gold" id="btn-add-teacher" type="button">➕ إضافة معلمة</button>
+        <button class="btn btn-white" id="btn-add-game" type="button">🎮 إضافة لعبة</button>
+        <button class="btn btn-white" id="btn-open-cars" type="button">📊 مقياس كارز (CARS)</button>
+        <button class="btn btn-ghost" id="btn-export" type="button">⬇️ تصدير JSON</button>
+        <button class="btn btn-ghost" id="btn-import" type="button">⬆️ استيراد JSON</button>
+        <input id="import-file" type="file" accept=".json,application/json" style="display:none" />
+        <button class="btn btn-ghost" id="btn-reset" type="button" title="إرجاع البيانات للوضع الافتراضي عند الحاجة">↺ استعادة الافتراضي</button>
+      </div>
+    </header>
 
-const $ = id => document.getElementById(id);
-function login(){
-  const code = $("code").value.trim().toUpperCase();
-  if(!code){ $("err").textContent = "اكتبي الكود أولاً."; return; }
-  const t = TEACHERS[code];
-  if(!t){ $("err").textContent = "الكود غير صحيح، تأكدي منه أو تواصلي مع الإدارة."; return; }
-  $("err").textContent = "";
-  $("nm").textContent = t.name;
-  $("rl").textContent = t.role;
-  $("meet").href = t.meet;
-  $("game").href = t.game;
-  $("form").href = t.form;
-  $("login").classList.add("hide");
-  $("room").classList.remove("hide");
-  $("code").value = "";
-}
-$("go").onclick = login;
-$("code").addEventListener("keydown", e => { if(e.key === "Enter") login(); });
-$("out").onclick = () => {
-  $("room").classList.add("hide");
-  $("login").classList.remove("hide");
-  ["meet","game","form"].forEach(i => $(i).removeAttribute("href"));
-  $("nm").textContent = "";
-};
-</script>
+    <section class="stats">
+      <div class="stat"><span class="muted">عدد المعلمات</span><b id="st-teachers">0</b></div>
+      <div class="stat"><span class="muted">الألعاب والتقييمات</span><b id="st-games">0</b></div>
+      <div class="stat"><span class="muted">واتساب الإدارة</span><b>01067797238</b></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>👩‍🏫 كروت المعلمات والغرف والمتابعة</h2>
+        <span class="muted">زر التقرير يرسل للإدارة مباشرة</span>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="ابحث باسم المعلمة..." />
+        <select id="track-filter">
+          <option value="all">كل المسارات</option>
+          <option value="تربية خاصة">تربية خاصة</option>
+          <option value="تأسيس">تأسيس</option>
+          <option value="تأسيس + لغتي">تأسيس + لغتي</option>
+          <option value="إرشاد تربوي وأسري">إرشاد تربوي وأسري</option>
+        </select>
+      </div>
+      <div class="teachers-grid" id="teachers-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>🎮 مكتبة الألعاب والتقييمات</h2>
+        <button class="btn btn-pistachio btn-sm" id="btn-add-game-2" type="button">➕ إضافة لعبة جديدة</button>
+      </div>
+      <div class="games-grid" id="games-grid"></div>
+    </section>
+  </div>
+
+  <!-- مودال معلمة -->
+  <div class="modal-bg" id="t-modal">
+    <div class="modal">
+      <h3 id="t-modal-title">إضافة معلمة</h3>
+      <input type="hidden" id="t-id" />
+      <div class="grid-2">
+        <div class="field"><label>اسم المعلمة</label><input id="t-name" type="text" /></div>
+        <div class="field">
+          <label>المسار</label>
+          <select id="t-track">
+            <option value="تربية خاصة">تربية خاصة</option>
+            <option value="تأسيس">تأسيس</option>
+            <option value="تأسيس + لغتي">تأسيس + لغتي</option>
+            <option value="إرشاد تربوي وأسري">إرشاد تربوي وأسري</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>رابط Google Meet (يُترك فارغاً للمعلمين الجدد حتى يُضاف)</label><input id="t-meet" type="url" placeholder="https://meet.google.com/..." /></div>
+      <div class="grid-2">
+        <div class="field"><label>رابط الشيت</label><input id="t-sheet" type="url" /></div>
+        <div class="field"><label>رابط الفورم الموحد</label><input id="t-form" type="url" /></div>
+      </div>
+      <div class="field"><label>الألعاب والتقييمات المربوطة</label><div class="checks" id="t-checks"></div></div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" type="button" data-close>إلغاء</button>
+        <button class="btn btn-pistachio" type="button" id="btn-save-teacher">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تقرير بعد الحصة -->
+  <div class="modal-bg" id="r-modal">
+    <div class="modal">
+      <h3>📝 تقرير المتابعة اليومية — أكاديمية سند</h3>
+      <div class="grid-2">
+        <div class="field"><label>الحصة رقم</label><input id="r-num" type="text" placeholder="مثال: 1" /></div>
+        <div class="field"><label>اسم الطفل</label><input id="r-child" type="text" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>التاريخ</label><input id="r-date" type="date" /></div>
+        <div class="field"><label>المعلمة</label><input id="r-teacher" type="text" /></div>
+      </div>
+      <div class="field">
+        <label>البرنامج</label>
+        <select id="r-prog">
+          <option value="تأسيس لغة عربية">تأسيس لغة عربية</option>
+          <option value="منهج لغتي">منهج لغتي</option>
+          <option value="تربية خاصة">تربية خاصة</option>
+          <option value="إرشاد تربوي وأسري">إرشاد تربوي وأسري</option>
+        </select>
+      </div>
+      <div class="field"><label>المهارة أو الدرس الأساسي</label><input id="r-skill" type="text" /></div>
+      <div class="grid-2">
+        <div class="field">
+          <label>التقدير</label>
+          <select id="r-rate">
+            <option value="ممتاز">ممتاز</option>
+            <option value="جيد جداً">جيد جداً</option>
+            <option value="يحتاج تركيز إضافي">يحتاج تركيز إضافي</option>
+          </select>
+        </div>
+        <div class="field"><label>المدة التقريبية للواجب</label><input id="r-dur" type="text" placeholder="مثال: 10 دقائق" /></div>
+      </div>
+      <div class="field"><label>الواجب المنزلي / التدريب المطلوب</label><input id="r-hw" type="text" /></div>
+      <div class="field"><label>ملاحظات لولي الأمر والخطوة القادمة</label><textarea id="r-notes" rows="2"></textarea></div>
+      <div class="grid-2">
+        <div class="field"><label>عنوان الحصة القادمة</label><input id="r-next-title" type="text" /></div>
+        <div class="field"><label>موعد الحصة القادمة</label><input id="r-next-date" type="date" /></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" type="button" data-close>إلغاء</button>
+        <button class="btn btn-pistachio" type="button" id="btn-send-report-wa">إرسال التقرير للإدارة (واتساب)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال لعبة -->
+  <div class="modal-bg" id="g-modal">
+    <div class="modal">
+      <h3 id="g-modal-title">إضافة / تعديل لعبة أو تقييم</h3>
+      <input type="hidden" id="g-id" />
+      <div class="field"><label>الاسم</label><input id="g-title" type="text" /></div>
+      <div class="field">
+        <label>المسار</label>
+        <select id="g-track">
+          <option value="تربية خاصة">تربية خاصة</option>
+          <option value="تأسيس">تأسيس</option>
+          <option value="تأسيس + لغتي">تأسيس + لغتي</option>
+          <option value="إرشاد تربوي وأسري">إرشاد تربوي وأسري</option>
+        </select>
+      </div>
+      <div class="field"><label>المسار/الملف</label><input id="g-url" type="text" placeholder="./cars-scale3.html" /></div>
+      <div class="modal-foot">
+        <button class="btn btn-soft" type="button" data-close>إلغاء</button>
+        <button class="btn btn-pistachio" type="button" id="btn-save-game">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال مقياس كارز المدمج -->
+  <div class="modal-bg" id="cars-modal">
+    <div class="modal wide cars-embed">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+        <button class="btn btn-soft btn-sm" type="button" data-close>✕ إغلاق</button>
+      </div>
+      <header class="head">
+        <div class="logo">
+          <img id="cars-logo" src="./logo-sanad.jpg" alt="" />
+        </div>
+        <div>
+          <h1>مقياس كارز (CARS) للتقدير الأولي</h1>
+          <p>أداة ملاحظة تربوية لغرف التربية الخاصة — أكاديمية سند الرقمية</p>
+        </div>
+      </header>
+
+      <div class="notice">
+        ملاحظة مهنية: هذا التقييم مؤشر أولي وملاحظة تربوية داخل الأكاديمية وليس تشخيصاً طبياً نهائياً.
+      </div>
+
+      <section class="card">
+        <div class="grid-3">
+          <div>
+            <label>اسم الطفل *</label>
+            <input id="child-name" type="text" placeholder="مثال: عمر أحمد" />
+          </div>
+          <div>
+            <label>العمر</label>
+            <input id="child-age" type="text" placeholder="مثال: 5 سنوات" />
+          </div>
+          <div>
+            <label>اسم المعلمة / الأخصائية</label>
+            <input id="teacher-name" type="text" placeholder="اكتبي اسمكِ هنا" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:12px">
+          <div>
+            <label>الباقة المقترحة لولي الأمر</label>
+            <select id="package-select" onchange="syncPackageFromTop(this.value)">
+              <option value="الباقة البرو المميزة (12 حصة)">الباقة البرو المميزة (12 حصة)</option>
+              <option value="الباقة الاقتصادية (12 حصة)">الباقة الاقتصادية (12 حصة)</option>
+              <option value="باقة 8 حصص">باقة 8 حصص</option>
+              <option value="باقة 4 حصص">باقة 4 حصص</option>
+            </select>
+          </div>
+          <div style="grid-column:span 2">
+            <label>ملاحظات سريعة أثناء الجلسة</label>
+            <input id="session-notes" type="text" placeholder="مثال: استجابة محدودة للنداء، حاجة لخطة تواصل بصري مكثفة" />
+          </div>
+        </div>
+
+        <div class="items" id="items-wrap"></div>
+
+        <div class="btns">
+          <button class="btn btn-main" type="button" onclick="calcCARS()">احسب النتيجة والمنحنى البياني</button>
+          <button class="btn btn-wa" type="button" onclick="sendWA()">إرسال التقرير لواتساب الإدارة</button>
+          <button class="btn btn-soft" type="button" onclick="copyReport()">نسخ التقرير</button>
+          <button class="btn btn-soft" type="button" onclick="resetCARS()">إعادة تعيين</button>
+        </div>
+
+        <div class="result-box" id="result-box">
+          <div class="kpis">
+            <div class="kpi"><span style="color:#6d6357;font-size:.84rem">الدرجة الكلية</span><b id="kpi-total">0.0 / 60</b></div>
+            <div class="kpi"><span style="color:#6d6357;font-size:.84rem">نسبة الاحتياج للتدخل</span><b id="kpi-pct">0%</b></div>
+            <div class="kpi"><span style="color:#6d6357;font-size:.84rem">المؤشر التربوي</span><b id="kpi-level">-</b></div>
+            <div class="kpi">
+              <span style="color:#6d6357;font-size:.84rem">الباقة المرشحة</span>
+              <select id="kpi-pkg-select" onchange="syncPackageFromResult(this.value)" style="margin-top:4px;padding:6px 8px;border-radius:10px;border:1px solid #d5c7b2;background:#fbf7ef;font-weight:700;color:#5a4b81;width:100%">
+                <option value="الباقة البرو المميزة (12 حصة)">الباقة البرو المميزة (12 حصة)</option>
+                <option value="الباقة الاقتصادية (12 حصة)">الباقة الاقتصادية (12 حصة)</option>
+                <option value="باقة 8 حصص">باقة 8 حصص</option>
+                <option value="باقة 4 حصص">باقة 4 حصص</option>
+              </select>
+            </div>
+          </div>
+          <canvas id="cars-chart" width="940" height="300"></canvas>
+          <pre id="report-text"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'sanad_portal_pistachio_v11';
+    const WA = '201067797238';
+    const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1JUudj39UA8uBkwWMr0ZnuwCOqLVk13NO2U6hDs5KL-I/edit?gid=0#gid=0';
+    const FORM_URL = 'https://forms.gle/DdKLSCWEE4mv7Hzp9';
+
+    function cloneData(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+    const FALLBACK_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#fbf7ef"/><path d="M60 18 L92 32 V62 C92 82 78 96 60 104 C42 96 28 82 28 62 V32 Z" fill="#e6f4ec" stroke="#4f9d7a" stroke-width="5"/><circle cx="60" cy="58" r="14" fill="#5a4b81"/><text x="60" y="64" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif" font-weight="bold">سند</text></svg>');
+    function bindLogo(imgEl){
+      if(!imgEl) return;
+      const candidates = ['./logo-sanad.jpg', './شعار اكاديمية سند 1.jpg'];
+      let idx = 0;
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) imgEl.src = candidates[idx];
+        else { imgEl.onerror = null; imgEl.src = FALLBACK_LOGO; }
+      };
+    }
+    bindLogo(document.getElementById('portal-logo'));
+    bindLogo(document.getElementById('cars-logo'));
+
+    const ALL_FOUR = ['ablls4', 'cars', 'letters23', 'lamia_horoof'];
+    const SPEECH_TWO = ['ablls4', 'cars'];
+    const LETTERS_TWO = ['letters23', 'lamia_horoof'];
+
+    const DEFAULT = {
+      games: [
+        { id: 'letters23', title: 'مغامرة الحروف (23/28)', track: 'تأسيس', url: './sanad_letters23_game.html' },
+        { id: 'lamia_horoof', title: 'مغامرة الحروف التفاعلية', track: 'تأسيس', url: './moghamarat_3alhoroof_lamia_standalone3.html' },
+        { id: 'ablls4', title: 'تقييم ABLLS-R التفاعلي', track: 'تربية خاصة', url: './sanad_pro_ablls4_assessment.html' },
+        { id: 'cars', title: 'مقياس كارز (CARS)', track: 'تربية خاصة', url: '#cars-modal' }
+      ],
+      teachers: [
+        { id: 't1', name: 'ميس رانيا', track: 'تربية خاصة', meet: 'https://meet.google.com/uha-vrwc-qcg', sheet: SHEET_URL, form: FORM_URL, gameIds: ALL_FOUR },
+        { id: 't2', name: 'ميس لمياء', track: 'تربية خاصة', meet: 'https://meet.google.com/jbh-ymmd-cyv', sheet: SHEET_URL, form: FORM_URL, gameIds: ALL_FOUR },
+        { id: 't3', name: 'ميس ايمان سامى', track: 'تأسيس + لغتي', meet: 'https://meet.google.com/tis-cpfk-mge', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO },
+        { id: 't_1798078395623', name: 'ميس مروة', track: 'تأسيس + لغتي', meet: 'https://meet.google.com/hzo-yztx-ssf', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO },
+        { id: 't_1798078419711', name: 'ميس هالة', track: 'تأسيس + لغتي', meet: 'https://meet.google.com/jrz-phhb-vjq', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO },
+        { id: 't_1798078447463', name: 'ميس فتحية', track: 'تأسيس + لغتي', meet: 'https://meet.google.com/nwm-fqsg-fkh', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO },
+        { id: 't_1798078465430', name: 'ميس اسراء نادى', track: 'تأسيس', meet: 'https://meet.google.com/vyh-refv-nwn', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO },
+        { id: 't_1798078483518', name: 'ميس نسرين حسن عبد الخالق', track: 'تأسيس', meet: 'https://meet.google.com/gkc-moqo-jmt', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO },
+        { id: 't_1798078512678', name: 'دكتورة ياسمين صلاح', track: 'إرشاد تربوي وأسري', meet: 'https://meet.google.com/zhd-pevk-adg', sheet: SHEET_URL, form: FORM_URL, gameIds: SPEECH_TWO },
+        { id: 't_1798078645238', name: 'ميس هبة الله', track: 'تأسيس', meet: 'https://meet.google.com/ovf-qysx-mxg', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO },
+        { id: 't_1798078667199', name: 'ميس صابرين', track: 'تأسيس', meet: 'https://meet.google.com/zgf-sfir-rey', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO },
+        { id: 't12', name: 'ميس صابرين فهمى', track: 'تأسيس', meet: 'https://meet.google.com/fzo-vfsb-qwd', sheet: SHEET_URL, form: FORM_URL, gameIds: LETTERS_TWO }
+      ]
+    };
+
+    let db = loadDB();
+    function loadDB(){
+      try{
+        const raw = localStorage.getItem(KEY);
+        if(!raw) return cloneData(DEFAULT);
+        const p = JSON.parse(raw);
+        if(!Array.isArray(p.games) || !Array.isArray(p.teachers) || !p.teachers.length) return cloneData(DEFAULT);
+        return p;
+      }catch{ return cloneData(DEFAULT); }
+    }
+    function saveDB(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch{} }
+
+    function gameLinkHtml(g){
+      if(g.url === '#cars-modal'){
+        return `<a class="game-link" href="#cars-modal" data-open-cars="1"><span>▶ ${esc(g.title)}</span><span class="muted">فتح</span></a>`;
+      }
+      return `<a class="game-link" href="${esc(g.url)}" target="_blank" rel="noopener"><span>▶ ${esc(g.title)}</span><span class="muted">فتح</span></a>`;
+    }
+
+    function render(){
+      document.getElementById('st-teachers').textContent = db.teachers.length;
+      document.getElementById('st-games').textContent = db.games.length;
+      const q = (document.getElementById('search').value || '').trim().toLowerCase();
+      const track = document.getElementById('track-filter').value;
+      const list = db.teachers.filter(t => (track === 'all' || t.track === track) && (!q || t.name.toLowerCase().includes(q)));
+
+      document.getElementById('teachers-grid').innerHTML = list.map(t => {
+        const isSpecial = t.track === 'تربية خاصة';
+        const games = db.games.filter(g => (t.gameIds || []).includes(g.id));
+        const meetBtn = t.meet ? `<a class="mini-link" href="${esc(t.meet)}" target="_blank" rel="noopener">Meet</a>` : `<span class="mini-link">Meet غير مضاف</span>`;
+        const sheetBtn = t.sheet ? `<a class="mini-link" href="${esc(t.sheet)}" target="_blank" rel="noopener">Sheet</a>` : '';
+        const formBtn = t.form ? `<a class="mini-link" href="${esc(t.form)}" target="_blank" rel="noopener">Form</a>` : '';
+
+        return `
+          <div class="t-card ${isSpecial ? 'special' : ''}">
+            <div>
+              <div class="t-top">
+                <h3 class="t-name">${esc(t.name)}</h3>
+                <span class="pill">${esc(t.track)}</span>
+              </div>
+              <div class="meta-links">${meetBtn}${sheetBtn}${formBtn}</div>
+              <div class="links-box">
+                ${games.map(g => gameLinkHtml(g)).join('') || '<span class="muted">لا توجد ألعاب مربوطة</span>'}
+              </div>
+            </div>
+            <div class="t-foot">
+              <button class="btn btn-pistachio btn-sm" type="button" data-report-name="${esc(t.name)}" data-report-track="${esc(t.track)}">📝 تقرير بعد الحصة</button>
+              <button class="btn btn-soft btn-sm" type="button" data-edit-teacher="${t.id}">تعديل</button>
+              <button class="btn btn-soft btn-sm" type="button" data-del-teacher="${t.id}">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('') || '<div class="muted">لا توجد نتائج.</div>';
+
+      document.getElementById('games-grid').innerHTML = db.games.map(g => `
+        <div class="g-card">
+          <div>
+            <span class="pill">${esc(g.track)}</span>
+            <h3 style="margin:8px 0 4px">${esc(g.title)}</h3>
+            <div class="g-path">${esc(g.url)}</div>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            ${g.url === '#cars-modal'
+              ? `<button class="btn btn-pistachio btn-sm" type="button" data-open-cars="1">فتح</button>`
+              : `<a class="btn btn-pistachio btn-sm" href="${esc(g.url)}" target="_blank" rel="noopener">فتح</a>`}
+            <button class="btn btn-soft btn-sm" type="button" data-edit-game="${g.id}">تعديل المسار</button>
+            <button class="btn btn-soft btn-sm" type="button" data-del-game="${g.id}">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTeacherModal(t = null){
+      document.getElementById('t-modal-title').textContent = t ? 'تعديل كارت المعلمة' : 'إضافة معلمة / معلم';
+      document.getElementById('t-id').value = t ? t.id : '';
+      document.getElementById('t-name').value = t ? t.name : '';
+      document.getElementById('t-track').value = t ? t.track : 'تأسيس';
+      document.getElementById('t-meet').value = t ? (t.meet || '') : '';
+      document.getElementById('t-sheet').value = t ? (t.sheet || SHEET_URL) : SHEET_URL;
+      document.getElementById('t-form').value = t ? (t.form || FORM_URL) : FORM_URL;
+      const sel = new Set(t ? t.gameIds : LETTERS_TWO);
+      document.getElementById('t-checks').innerHTML = db.games.map(g => `<label class="check"><input type="checkbox" value="${g.id}" ${sel.has(g.id)?'checked':''}/><span>${esc(g.title)}</span></label>`).join('');
+      document.getElementById('t-modal').classList.add('open');
+    }
+    function saveTeacher(){
+      const id = document.getElementById('t-id').value;
+      const name = document.getElementById('t-name').value.trim();
+      if(!name) return alert('اكتبي الاسم.');
+      const item = {
+        id: id || ('t_' + Date.now()),
+        name,
+        track: document.getElementById('t-track').value,
+        meet: document.getElementById('t-meet').value.trim(),
+        sheet: document.getElementById('t-sheet').value.trim() || SHEET_URL,
+        form: document.getElementById('t-form').value.trim() || FORM_URL,
+        gameIds: [...document.querySelectorAll('#t-checks input:checked')].map(i => i.value)
+      };
+      if(id){ const i = db.teachers.findIndex(x => x.id === id); if(i > -1) db.teachers[i] = item; }
+      else db.teachers.push(item);
+      saveDB(); closeModals(); render();
+    }
+
+    function openReportModal(teacherName, track){
+      document.getElementById('r-num').value = '';
+      document.getElementById('r-child').value = '';
+      document.getElementById('r-date').value = new Date().toISOString().slice(0,10);
+      document.getElementById('r-teacher').value = teacherName;
+      document.getElementById('r-prog').value = track === 'تربية خاصة' ? 'تربية خاصة' : (track === 'إرشاد تربوي وأسري' ? 'إرشاد تربوي وأسري' : 'تأسيس لغة عربية');
+      document.getElementById('r-skill').value = '';
+      document.getElementById('r-dur').value = '';
+      document.getElementById('r-hw').value = '';
+      document.getElementById('r-notes').value = '';
+      document.getElementById('r-next-title').value = '';
+      document.getElementById('r-next-date').value = '';
+      document.getElementById('r-modal').classList.add('open');
+    }
+    function sendSessionReportWA(){
+      const msg = [
+        'تقرير المتابعة اليومية - أكاديمية سند 📋',
+        `1- بيانات الحصة رقم (${document.getElementById('r-num').value || '___'})`,
+        `اسم الطفل: ${document.getElementById('r-child').value || '___'}`,
+        `التاريخ: ${document.getElementById('r-date').value || '___'}`,
+        `المعلمة: ${document.getElementById('r-teacher').value || '___'}`,
+        `البرنامج: ${document.getElementById('r-prog').value}`,
+        `2- المهارة / الدرس الأساسي: ${document.getElementById('r-skill').value || '___'}`,
+        `3- التقدير: ${document.getElementById('r-rate').value}`,
+        `4- الواجب المنزلي: ${document.getElementById('r-hw').value || '___'} | المدة: ${document.getElementById('r-dur').value || '___'}`,
+        `5- ملاحظات لولي الأمر: ${document.getElementById('r-notes').value || '___'}`,
+        `عنوان الحصة القادمة: ${document.getElementById('r-next-title').value || '___'}`,
+        `موعد الحصة القادمة: ${document.getElementById('r-next-date').value || '___'}`
+      ].join('\n');
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      closeModals();
+    }
+
+    function openGameModal(g = null){
+      document.getElementById('g-modal-title').textContent = g ? 'تعديل لعبة / تقييم' : 'إضافة لعبة جديدة';
+      document.getElementById('g-id').value = g ? g.id : '';
+      document.getElementById('g-title').value = g ? g.title : '';
+      document.getElementById('g-track').value = g ? g.track : 'تأسيس';
+      document.getElementById('g-url').value = g ? g.url : './';
+      document.getElementById('g-modal').classList.add('open');
+    }
+    function saveGame(){
+      const id = document.getElementById('g-id').value;
+      const title = document.getElementById('g-title').value.trim();
+      const url = document.getElementById('g-url').value.trim();
+      const track = document.getElementById('g-track').value;
+      if(!title || !url) return alert('أدخلي الاسم والمسار.');
+      if(id){ const i = db.games.findIndex(x => x.id === id); if(i > -1) db.games[i] = { id, title, track, url }; }
+      else {
+        const nid = 'g_' + Date.now();
+        db.games.push({ id: nid, title, track, url });
+        db.teachers.forEach(t => { if(t.track === track && !t.gameIds.includes(nid)) t.gameIds.push(nid); });
+      }
+      saveDB(); closeModals(); render();
+    }
+
+    function openCarsModal(){ document.getElementById('cars-modal').classList.add('open'); }
+    function exportJSON(){
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sanad-academy-portal.json'; a.click(); URL.revokeObjectURL(a.href);
+    }
+    function importJSON(ev){
+      const f = ev.target.files?.[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try{ const p = JSON.parse(r.result); if(!Array.isArray(p.games)||!Array.isArray(p.teachers)) return alert('ملف غير مطابق.'); db = p; saveDB(); render(); alert('تم الاستيراد.'); }
+        catch{ alert('تعذر قراءة الملف.'); }
+      };
+      r.readAsText(f); ev.target.value = '';
+    }
+    function resetDefault(){ if(!confirm('استعادة البيانات الافتراضية؟')) return; db = cloneData(DEFAULT); saveDB(); render(); }
+    function closeModals(){ document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('open')); }
+    function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    document.getElementById('btn-add-teacher').addEventListener('click', () => openTeacherModal());
+    document.getElementById('btn-add-game').addEventListener('click', () => openGameModal());
+    document.getElementById('btn-add-game-2').addEventListener('click', () => openGameModal());
+    document.getElementById('btn-open-cars').addEventListener('click', openCarsModal);
+    document.getElementById('btn-export').addEventListener('click', exportJSON);
+    document.getElementById('btn-import').addEventListener('click', () => document.getElementById('import-file').click());
+    document.getElementById('import-file').addEventListener('change', importJSON);
+    document.getElementById('btn-reset').addEventListener('click', resetDefault);
+    document.getElementById('btn-save-teacher').addEventListener('click', saveTeacher);
+    document.getElementById('btn-send-report-wa').addEventListener('click', sendSessionReportWA);
+    document.getElementById('btn-save-game').addEventListener('click', saveGame);
+    document.getElementById('search').addEventListener('input', render);
+    document.getElementById('track-filter').addEventListener('change', render);
+
+    document.addEventListener('click', (e) => {
+      if (e.target.matches('[data-close]') || e.target.classList.contains('modal-bg')) { closeModals(); return; }
+      if (e.target.closest('[data-open-cars]')) { e.preventDefault(); openCarsModal(); return; }
+      const repBtn = e.target.closest('[data-report-name]');
+      if (repBtn) { openReportModal(repBtn.dataset.reportName, repBtn.dataset.reportTrack); return; }
+      const edT = e.target.closest('[data-edit-teacher]');
+      if (edT) { const t = db.teachers.find(x => x.id === edT.dataset.editTeacher); if(t) openTeacherModal(t); return; }
+      const delT = e.target.closest('[data-del-teacher]');
+      if (delT) { if(!confirm('حذف الكارت؟')) return; db.teachers = db.teachers.filter(x => x.id !== delT.dataset.delTeacher); saveDB(); render(); return; }
+      const edG = e.target.closest('[data-edit-game]');
+      if (edG) { const g = db.games.find(x => x.id === edG.dataset.editGame); if(g) openGameModal(g); return; }
+      const delG = e.target.closest('[data-del-game]');
+      if (delG) { if(!confirm('حذف اللعبة؟')) return; const id = delG.dataset.delGame; db.games = db.games.filter(x => x.id !== id); db.teachers.forEach(t => { t.gameIds = t.gameIds.filter(x => x !== id); }); saveDB(); render(); }
+    });
+
+    const ADMIN_WA = '201067797238';
+    const CARS_ITEMS = [
+      '1. العلاقات مع الآخرين','2. التقليد','3. الاستجابة الانفعالية','4. استخدام الجسم','5. استخدام الأشياء',
+      '6. التكيف مع التغيير','7. الاستجابة البصرية','8. الاستجابة السمعية','9. التذوق والشم واللمس','10. الخوف والعصبية',
+      '11. التواصل اللفظي','12. التواصل غير اللفظي','13. مستوى النشاط','14. مستوى وثبات الاستجابة الفكرية','15. الانطباع العام'
+    ];
+    function renderItems(){
+      const wrap = document.getElementById('items-wrap');
+      wrap.innerHTML = CARS_ITEMS.map((label, idx) => `
+        <div class="item">
+          <div class="item-top"><span>${label}</span><span class="score-chip" id="val-${idx}">1.0</span></div>
+          <select class="cars-score" data-idx="${idx}" onchange="document.getElementById('val-'+${idx}).textContent=Number(this.value).toFixed(1)">
+            <option value="1">1 — ضمن الطبيعي</option>
+            <option value="1.5">1.5 — انحراف طفيف جداً</option>
+            <option value="2">2 — انحراف طفيف</option>
+            <option value="2.5">2.5 — متوسط إلى طفيف</option>
+            <option value="3">3 — انحراف متوسط</option>
+            <option value="3.5">3.5 — متوسط إلى شديد</option>
+            <option value="4">4 — انحراف شديد</option>
+          </select>
+        </div>
+      `).join('');
+    }
+    renderItems();
+    function getScores(){ return [...document.querySelectorAll('.cars-score')].map(s => Number(s.value)); }
+    function classify(total){
+      if(total < 30) return 'حد أدنى / متابعة وقائية';
+      if(total <= 36.5) return 'أعراض خفيفة إلى متوسطة — يتطلب خطة تدخل';
+      return 'أعراض متوسطة إلى شديدة — يتطلب تدخلاً مكثفاً عاجلاً';
+    }
+    function syncPackageFromTop(val){
+      const resSel = document.getElementById('kpi-pkg-select');
+      if (resSel) resSel.value = val;
+      if (document.getElementById('result-box').classList.contains('show')) calcCARS();
+    }
+    function syncPackageFromResult(val){
+      const topSel = document.getElementById('package-select');
+      if (topSel) topSel.value = val;
+      if (document.getElementById('result-box').classList.contains('show')) calcCARS();
+    }
+    function buildReport(scores, total, pct, level, pkg){
+      const child = document.getElementById('child-name').value.trim() || 'طفل بدون اسم';
+      const age = document.getElementById('child-age').value.trim() || 'غير محدد';
+      const teacher = document.getElementById('teacher-name').value.trim() || 'غير مذكور';
+      const notes = document.getElementById('session-notes').value.trim() || 'لا توجد ملاحظات إضافية';
+      const high = CARS_ITEMS.map((name, i) => ({ name, v: scores[i] })).filter(x => x.v >= 3).sort((a,b) => b.v - a.v);
+      const mid = CARS_ITEMS.map((name, i) => ({ name, v: scores[i] })).filter(x => x.v >= 2 && x.v < 3);
+      return [
+        'أكاديمية سند الرقمية | تقرير ملاحظة مقياس CARS',
+        `اسم الطفل: ${child} | العمر: ${age}`,
+        `الأخصائية / المعلمة: ${teacher}`,
+        `الدرجة الكلية: ${total.toFixed(1)} من 60 (${pct}% من سقف المقياس)`,
+        `المؤشر التربوي: ${level}`,
+        '',
+        'أبرز البنود الأعلى احتياجاً للتدخل المبكر:',
+        high.length ? high.map(x => `- ${x.name}: ${x.v.toFixed(1)}/4`).join('\n') : '- لا توجد بنود بدرجة 3+ حالياً',
+        '',
+        'بنود تحتاج متابعة منتظمة:',
+        mid.length ? mid.map(x => `- ${x.name}: ${x.v.toFixed(1)}/4`).join('\n') : '- مستقرة نسبياً',
+        '',
+        `ملاحظات الجلسة: ${notes}`,
+        `الباقة المقترحة: ${pkg}`,
+        '',
+        'تنويه: أداة متابعة تربوية داخل أكاديمية سند وليست تشخيصاً طبياً نهائياً.'
+      ].join('\n');
+    }
+    function drawChart(scores){
+      const c = document.getElementById('cars-chart');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0,0,w,h);
+      const padL = 46, padR = 20, padT = 24, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const y3 = padT + plotH * (1 - (3 - 1) / 3);
+      ctx.fillStyle = 'rgba(185, 28, 28, 0.08)';
+      ctx.fillRect(padL, padT, plotW, y3 - padT);
+      ctx.strokeStyle = '#e5dac7';
+      ctx.lineWidth = 1;
+      [1,2,3,4].forEach(v => {
+        const y = padT + plotH * (1 - (v - 1) / 3);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = '#5c5246'; ctx.font = '12px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(String(v), padL - 8, y + 4);
+      });
+      ctx.strokeStyle = '#4f9d7a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const pts = scores.map((v, i) => {
+        const x = padL + (plotW * i) / (scores.length - 1);
+        const y = padT + plotH * (1 - (v - 1) / 3);
+        if(i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        return { x, y, v, i };
+      });
+      ctx.stroke();
+      pts.forEach(p => {
+        ctx.fillStyle = p.v >= 3 ? '#b91c1c' : '#5a4b81';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3a3229'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(String(p.i + 1), p.x, h - 14);
+      });
+    }
+    function calcCARS(){
+      const scores = getScores();
+      const total = scores.reduce((a,b) => a + b, 0);
+      const pct = Math.round((total / 60) * 100);
+      const level = classify(total);
+      const pkg = document.getElementById('package-select').value;
+      document.getElementById('kpi-total').textContent = `${total.toFixed(1)} / 60`;
+      document.getElementById('kpi-pct').textContent = `${pct}%`;
+      document.getElementById('kpi-level').textContent = level;
+      document.getElementById('kpi-pkg-select').value = pkg;
+      document.getElementById('report-text').textContent = buildReport(scores, total, pct, level, pkg);
+      document.getElementById('result-box').classList.add('show');
+      drawChart(scores);
+    }
+    function sendWA(){
+      calcCARS();
+      const txt = encodeURIComponent(document.getElementById('report-text').textContent);
+      window.open(`https://wa.me/${ADMIN_WA}?text=${txt}`, '_blank', 'noopener');
+    }
+    function copyReport(){
+      calcCARS();
+      const txt = document.getElementById('report-text').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => alert('تم نسخ التقرير.')).catch(() => fallbackCopy(txt));
+      } else { fallbackCopy(txt); }
+    }
+    function fallbackCopy(txt){
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      alert('تم نسخ التقرير.');
+    }
+    function resetCARS(){
+      document.querySelectorAll('.cars-score').forEach((s, i) => { s.value = '1'; document.getElementById('val-'+i).textContent = '1.0'; });
+      document.getElementById('result-box').classList.remove('show');
+    }
+
+    render();
+  </script>
 </body>
 </html>
